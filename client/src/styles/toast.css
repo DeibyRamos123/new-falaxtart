@@ -1,0 +1,33 @@
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    animation: toast-down 0.4s ease;
+}
+
+.toast--success {
+    background-color: #2e9e5b;
+}
+
+.toast--error {
+    background-color: #d64545;
+}
+
+@keyframes toast-down {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}

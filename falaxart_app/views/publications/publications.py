@@ -31,13 +31,19 @@ def user_profile_publications(request, id):
 def update_publication(request, id):
     publicacion = get_object_or_404(Publication, id=id)
 
+    if publicacion.usuario != request.user:
+        return Response(
+            {'error': 'No tienes permiso para editar esta publicacion'},
+            status=status.HTTP_403_FORBIDDEN
+        )
+
     serializador = PublicationSerializer(instance=publicacion, data=request.data, partial=True)
 
     if serializador.is_valid():
         serializador.save()
         return Response(serializador.data, status=status.HTTP_200_OK)
-    
-    return Response({'error':'ocurrio un error al actualizar la publicacion'}, status=status.HTTP_400_BAD_REQUEST)
+
+    return Response(serializador.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 @api_view(['GET'])

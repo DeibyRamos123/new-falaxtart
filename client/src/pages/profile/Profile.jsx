@@ -73,7 +73,7 @@ export function Profile() {
        >
         {publicaciones.length > 0 ? (
           publicaciones.map(publicacion => (
-            <Link to={`/update-publication/${publicacion.id}`} className='publication-link' key={publicacion.id}>
+            <Link to={`/update-publication/${publicacion.id}`} clasASsName='publication-link' key={publicacion.id}>
               <PublicationCard
                   variant="profile"
                   content={`${BACKEND_URL}/${publicacion.content}`}

@@ -33,3 +33,7 @@ export const ObtainPublication = (id) => {
 export const ObtainPublications = () => {
     return publicationsApi.get(`publications/`);
 }
+
+export const updatePublication = (id, datos) => {
+    return publicationsApi.put(`update-publication/${id}`, datos);
+}
