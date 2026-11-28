@@ -1,11 +1,11 @@
 import React from 'react'
-import { NewsCard } from '../components/NewsCard'
-import { WorksCard } from '../components/WorksCard'
-import { InfoCard } from '../components/InfoCard'
-import work from '../assets/work.jpg'
-import art from '../assets/art.jpg'
+import { NewsCard } from '../components/ui/NewsCard'
+import { WorksCard } from '../components/ui/WorksCard'
+import { InfoCard } from '../components/ui/InfoCard'
+import work from '../assets/images/work.jpg'
+import art from '../assets/images/art.jpg'
 import '../App.css'
-import { useAuth } from '../hooks/useAuth'
+import { useAuth } from '../features/auth/useAuth'
 import { useNavigate } from 'react-router-dom'
 
 export function IndexPage() {
