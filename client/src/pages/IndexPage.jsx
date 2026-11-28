@@ -1,4 +1,3 @@
-import React from 'react'
 import { NewsCard } from '../components/ui/NewsCard'
 import { WorksCard } from '../components/ui/WorksCard'
 import { InfoCard } from '../components/ui/InfoCard'

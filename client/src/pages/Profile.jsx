@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+
 import { ProfileCard } from '../features/profile/components/ProfileCard';
 import '../features/profile/styles/ProfilePage.css'
 import { PublicationCard } from '../features/publications/components/PublicationCard';
@@ -7,6 +7,7 @@ import cargando from '../assets/images/loading.gif';
 import { useProfileData } from '../features/profile/hooks/useProfileData';
 import { useIsDifferentUser } from '../features/profile/hooks/useIsDifferentUser';
 import { BACKEND_URL } from '../services/config';
+import { getImageUrl } from '../utils/image';
 
 export function Profile() {
     const { id } = useParams();
@@ -26,8 +27,8 @@ export function Profile() {
     }
     
 
-    const profileImg = usuario?.avatar ? `${BACKEND_URL}/${usuario.avatar}` : null;
-    const coverImg = usuario?.cover ? `${BACKEND_URL}/${usuario.cover}` : null;
+    const profileImg = usuario?.avatar ? getImageUrl(usuario.avatar) : null;
+    const coverImg = usuario?.cover ? getImageUrl(usuario.cover) : null;
 
     const hexToRgba = (hex, opacity) => {
       let r = parseInt(hex.slice(1, 3), 16);

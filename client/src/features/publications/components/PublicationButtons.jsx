@@ -1,5 +1,3 @@
-import React from 'react'
-
 export default function PublicationButtons({ isDifferentUser, isEditing, onEdit, onCancel, onSave, saving }) {
   if (isDifferentUser) return null;
 

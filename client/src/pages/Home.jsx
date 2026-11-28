@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ObtainPublications } from '../features/publications/services/publications.api';
 import { PublicationCard } from '../features/publications/components/PublicationCard';
 import '../styles/Home.css';

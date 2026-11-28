@@ -1,5 +1,3 @@
-import React from 'react'
-
 export function ProfileButtons({ currentUser, onClick, params, handleFollow, siguiendo, handleUnfollow, isLoading, accessToken, borderCondition }) {
 
 

@@ -1,4 +1,3 @@
-import React from 'react'
 import { useParams } from 'react-router-dom'
 import '../styles/updatePub.css'
 import '../../../styles/loading.css';

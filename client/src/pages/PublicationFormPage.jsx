@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import { useState } from 'react'
 import '../features/publications/styles/PublicationForm.css'
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { uploadPublication } from '../features/publications/services/publications.api';
 import { useAuth } from '../features/auth/useAuth';
-import { useEffectEvent } from 'react';
 import Toast from '../components/ui/Toast';
 import useToast from '../hooks/useToast';
 

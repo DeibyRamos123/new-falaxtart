@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useState } from 'react'
 import '../styles/ProfileCard.css'
 import { useAuth } from '../../auth/useAuth';
 import { ProfileButtons } from '../components/ProfileButtons';

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ObtainPublication } from '../services/publications.api';
 
 export default function usePublicationData(params) {

@@ -1,6 +1,4 @@
 // Tarjetas de publicaciones de HOME
-
-import React from "react";
 import "../styles/PublicationCard.css";
 import "../../../styles/common.css";
 import { Link, useNavigate } from "react-router-dom";

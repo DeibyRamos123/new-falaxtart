@@ -9,6 +9,7 @@ import { createUsuario, homeUsuario, loginUsuario } from '../../services/usuario
 import { ProfileMenu } from '../ui/ProfileMenu';
 import { useAuth } from '../../features/auth/useAuth';
 import { BACKEND_URL } from '../../services/config';
+import { getImageUrl } from '../../utils/image';
 
 export function Navigation() {
 
@@ -41,7 +42,7 @@ export function Navigation() {
   let imagen = 'https://i.pinimg.com/736x/c9/23/cf/c923cfe92ff14e0953c694f3f3df022a.jpg';
 
   if (user?.avatar) {
-    imagen = `${BACKEND_URL}/${user.avatar}`;
+    imagen = getImageUrl(user.avatar);
   }
 
 

@@ -1,5 +1,5 @@
-import React from 'react'
 import { BACKEND_URL } from '../../../services/config';
+import { getImageUrl } from '../../../utils/image';
 
 export default function PublicationImage({
     publication,
@@ -9,7 +9,7 @@ export default function PublicationImage({
     onPickImage,
     onImageChange,
 }) {
-    const imageSrc = imagePreview || `${BACKEND_URL}/${publication.content}`;
+    const imageSrc = imagePreview || getImageUrl(publication.content);
 
     return (
         <div className="publication-image-container">
