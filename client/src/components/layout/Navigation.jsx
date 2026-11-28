@@ -109,7 +109,7 @@ export function Navigation() {
                   username={user?.username || 'John Doe'}
                   avatar={imagen}
                   linkState={linkState}
-                  id={user?.id || 'undefinded'}
+                  id={user?.username || 'undefinded'}
                   setLinkState={setLinkState}
                 />
               </div>

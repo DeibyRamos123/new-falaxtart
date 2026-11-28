@@ -80,3 +80,12 @@ def update_profile(request): # definimos la función que nos permitira actualiza
         return Response(serializador.data, status=status.HTTP_200_OK) 
 
     return Response({'error':'ocurrio un error al capturar al usuario o al actualizar datos'}, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['GET'])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def obtain_user_by_username(request, username):
+    usuario = get_object_or_404(Usuario, username=username)
+    serializer = UsuarioSerializer(instance=usuario)
+    return Response(serializer.data, status=status.HTTP_200_OK)

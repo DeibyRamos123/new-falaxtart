@@ -29,7 +29,7 @@ export default function PublicationComments({ user_avatar, publicationUser }) {
             <section className="publication-info-section">
                 <div className="publication-user">
                     <div className="publication-user-section__avatar" style={{ borderColor: `${publicationUser.color_theme}` }} >
-                        <Link to={`/profile/${publicationUser.id}`}>
+                        <Link to={`/profile/${publicationUser.username}`}>
                             <img 
                             src={user_avatar} 
                             alt={publicationUser.username} 

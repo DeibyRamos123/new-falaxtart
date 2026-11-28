@@ -14,8 +14,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 
 export function Profile() {
-  const { id } = useParams();
-  const { usuario, publicaciones, loading, error } = useProfileData(id);
+  const { username } = useParams();
+  const { usuario, publicaciones, loading, error } = useProfileData(username);
   const isDifferentUser = useIsDifferentUser(usuario?.id);
 
   const {
@@ -69,7 +69,7 @@ export function Profile() {
           bgTheme={usuario.background}
           bgDivsTheme={usuario.background_divs}
           glowColor={glowColor}
-          params={id}
+          params={usuario.id}
           managing={managing}
           onToggleManaging={toggleManaging}
         />

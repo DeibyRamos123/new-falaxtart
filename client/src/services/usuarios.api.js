@@ -46,6 +46,10 @@ export const homeUsuario = () => {
     return usuariosApi.get('me/');
 }
 
+export const obtainUserByUsername = (username) => {
+    return usuariosApi.get(`user-by-username/${encodeURIComponent(username)}/`);
+}
+
 export const profileUsuario = (id) =>{
     return usuariosApi.get(`profile/${id}`);
 }

@@ -18,7 +18,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Navigate to="/indexpage" />}/>
             <Route path="/indexpage" element={<IndexPage />}/>
-            <Route path="/profile/:id" element={<Profile />} />
+            <Route path="/profile/:username" element={<Profile />} />
             <Route path="/home" element={<Home />}/>
             <Route path="/upload-publication" element={<PublicationFormPage/>}/>
             <Route path="/update-publication/:id" element={<UpdatePublication/>} />

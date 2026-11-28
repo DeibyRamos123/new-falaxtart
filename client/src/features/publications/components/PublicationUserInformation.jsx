@@ -6,7 +6,7 @@ export function PublicationUserInformation({ userAvatar, publicationUser, create
     return (
         <div className="publication-user__temp">
             <div className="publication-user-section__avatar__temp" style={{ borderColor: `${publicationUser.color_theme}` }} >
-                <Link to={`/profile/${publicationUser.id}`}>
+                <Link to={`/profile/${publicationUser.username}`}>
                     <img
                         src={userAvatar}
                         alt={publicationUser.username}
