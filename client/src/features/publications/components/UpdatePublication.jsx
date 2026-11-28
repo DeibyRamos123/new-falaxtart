@@ -11,6 +11,7 @@ import PublicationComments from '../../comments/components/PublicationComments';
 import { BACKEND_URL } from '../../../services/config';
 import { PublicationUserInformation } from './PublicationUserInformation';
 import Toast from '../../../components/ui/Toast';
+import { getImageUrl } from '../../../utils/image';
 
 export function UpdatePublication() {
     const params = useParams();
@@ -42,7 +43,7 @@ export function UpdatePublication() {
         )
     }
 
-    const user_avatar = `${BACKEND_URL}/${publicationUser.avatar}`;
+    const user_avatar = getImageUrl(publicationUser.avatar);
 
     return (
         <section className="publication-section">

@@ -8,12 +8,13 @@ import Comment from './Comment';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown } from "@fortawesome/free-solid-svg-icons"
 import CommentsToggle from './CommentsToggle'
+import { getImageUrl } from '../../../utils/image'
 
 export default function PublicationComments({ user_avatar, publicationUser }) {
 
     const { user } = useAuth();
 
-    const curUserAvatar = `http://localhost:8000/${user.avatar}`;
+    const curUserAvatar = getImageUrl(user.avatar);
 
     const params = useParams();
 
@@ -66,7 +67,7 @@ export default function PublicationComments({ user_avatar, publicationUser }) {
                             comentario?.usuario && (
                                 <Comment 
                                     key={comentario.id}
-                                    userAvatar={`http://localhost:8000/${comentario.usuario.avatar}`}
+                                    userAvatar={getImageUrl(comentario.usuario.avatar)}
                                     username={comentario.usuario.first_name}
                                     comment={comentario.contenido}
                                     colorTheme={comentario.usuario.color_theme}

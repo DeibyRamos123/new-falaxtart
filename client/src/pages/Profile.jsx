@@ -75,7 +75,7 @@ export function Profile() {
             <Link to={`/update-publication/${publicacion.id}`} clasASsName='publication-link' key={publicacion.id}>
               <PublicationCard
                   variant="profile"
-                  content={`${BACKEND_URL}/${publicacion.content}`}
+                  content={getImageUrl(publicacion.content)}
                   title={publicacion.title}
                   avatar={profileImg}
                   username={usuario.username}

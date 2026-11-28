@@ -5,6 +5,7 @@ import '../styles/Home.css';
 import '../styles/loading.css';
 import cargando from '../assets/images/loading.gif';
 import { BACKEND_URL } from '../services/config';
+import { getImageUrl } from '../utils/image';
 
 export function Home() {
   const [publications, setPublications] = useState([]);
@@ -44,9 +45,9 @@ export function Home() {
           key={publication.id}
           variant="feed"
           title={publication.title}
-          content={`${BACKEND_URL}/${publication.content}`}
+          content={getImageUrl(publication.content)}
           username={publication.usuario.username}
-          avatar={`${BACKEND_URL}/${publication.usuario.avatar}`}
+          avatar={getImageUrl(publication.usuario.avatar)}
           usuarioId={publication.usuario.id}
           publicationId={publication.id}
           platform={publication.platform_publication}
