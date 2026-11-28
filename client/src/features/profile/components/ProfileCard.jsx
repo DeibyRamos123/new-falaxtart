@@ -8,7 +8,7 @@ import { faCrown } from '@fortawesome/free-solid-svg-icons';
 import FollowCount from '../../follows/components/FollowCount';
 import useFollows from '../../follows/hooks/useFollows';
 
-export function ProfileCard({ username, img, coverImg, biography, name, currentUser, premium, colorTheme, bgTheme, bgDivsTheme,glowColor, userID, params }) {
+export function ProfileCard({ username, img, coverImg, biography, name, currentUser, premium, colorTheme, bgTheme, bgDivsTheme,glowColor, userID, params, managing, onToggleManaging }) {
 
 
     const [modalState, setModalState] = useState(false);
@@ -69,6 +69,8 @@ export function ProfileCard({ username, img, coverImg, biography, name, currentU
                 isLoading={isLoading}
                 accessToken={accessToken}
                 borderCondition={borderCondition}
+                managing={managing}
+                onToggleManage={onToggleManaging}
                 />
             </div>
 

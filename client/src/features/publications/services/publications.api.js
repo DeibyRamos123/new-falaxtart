@@ -37,3 +37,7 @@ export const ObtainPublications = () => {
 export const updatePublication = (id, datos) => {
     return publicationsApi.put(`update-publication/${id}`, datos);
 }
+
+export const deletePublication = (id) => {
+    return publicationsApi.delete(`delete-publication/${id}/`);
+}

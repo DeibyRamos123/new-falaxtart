@@ -6,41 +6,55 @@ import { Link, useParams } from 'react-router-dom';
 import cargando from '../assets/images/loading.gif';
 import { useProfileData } from '../features/profile/hooks/useProfileData';
 import { useIsDifferentUser } from '../features/profile/hooks/useIsDifferentUser';
-import { BACKEND_URL } from '../services/config';
 import { getImageUrl } from '../utils/image';
+import Toast from '../components/ui/Toast';
+import { useManagePublications } from '../features/profile/hooks/useManagePublications';
+import ConfirmModal from '../components/ui/confirmModal';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faXmark } from '@fortawesome/free-solid-svg-icons';
 
 export function Profile() {
-    const { id } = useParams();
-    const { usuario, publicaciones, loading, error } = useProfileData(id);
-    const isDifferentUser = useIsDifferentUser(usuario?.id);
+  const { id } = useParams();
+  const { usuario, publicaciones, loading, error } = useProfileData(id);
+  const isDifferentUser = useIsDifferentUser(usuario?.id);
 
-    if (loading) {
-        return (
-            <div className="loading-screen">
-                <img src={cargando} className="loading-screen__spinner" alt="loading..." />
-            </div>
-        );
-    }
+  const {
+    items, managing, pendingId, removingId, deleting, toast,
+    toggleManaging, askDelete, cancelDelete, confirmDelete,
+  } = useManagePublications(publicaciones);
 
-    if (error) {
-        return <p>Ocurrió un error al cargar el perfil.</p>;
-    }
-    
 
-    const profileImg = usuario?.avatar ? getImageUrl(usuario.avatar) : null;
-    const coverImg = usuario?.cover ? getImageUrl(usuario.cover) : null;
-
-    const hexToRgba = (hex, opacity) => {
-      let r = parseInt(hex.slice(1, 3), 16);
-      let g = parseInt(hex.slice(3, 5), 16);
-      let b = parseInt(hex.slice(5, 7), 16);
-      return `rgba(${r}, ${g}, ${b}, ${opacity})`;
-    };
-
-    const glowColor = hexToRgba(usuario.background_divs, 0.3);
-
+  if (loading) {
     return (
+      <div className="loading-screen">
+        <img src={cargando} className="loading-screen__spinner" alt="loading..." />
+      </div>
+    );
+  }
+
+  if (error) {
+    return <p>Ocurrió un error al cargar el perfil.</p>;
+  }
+
+
+  const profileImg = usuario?.avatar ? getImageUrl(usuario.avatar) : null;
+  const coverImg = usuario?.cover ? getImageUrl(usuario.cover) : null;
+
+  const hexToRgba = (hex, opacity) => {
+    let r = parseInt(hex.slice(1, 3), 16);
+    let g = parseInt(hex.slice(3, 5), 16);
+    let b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r}, ${g}, ${b}, ${opacity})`;
+  };
+
+  const glowColor = hexToRgba(usuario.background_divs, 0.3);
+
+
+
+  return (
     <>
+      <Toast toast={toast} />
+
       <section className="profile-section">
         <ProfileCard
           userID={usuario.id}
@@ -56,24 +70,35 @@ export function Profile() {
           bgDivsTheme={usuario.background_divs}
           glowColor={glowColor}
           params={id}
+          managing={managing}
+          onToggleManaging={toggleManaging}
         />
       </section>
 
-      <section 
-      className="publications-section"
-      style={{backgroundImage: `
+      <section
+        className="publications-section"
+        style={{
+          backgroundImage: `
         linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
         linear-gradient(to bottom, ${usuario.background_divs} 58%, ${usuario.background} 92%)
         `,
-        backgroundAttachment: 'fixed',
-        border: `1px solid ${usuario.background_divs}`,
-        boxShadow: `0 0 20px ${glowColor}`,
-      }}
-       >
-        {publicaciones.length > 0 ? (
-          publicaciones.map(publicacion => (
-            <Link to={`/update-publication/${publicacion.id}`} clasASsName='publication-link' key={publicacion.id}>
-              <PublicationCard
+          backgroundAttachment: 'fixed',
+          border: `1px solid ${usuario.background_divs}`,
+          boxShadow: `0 0 20px ${glowColor}`,
+        }}
+      >
+        {items.length > 0 ? (
+          items.map((publicacion) => (
+            <div
+              key={publicacion.id}
+              className={`publication-item ${removingId === publicacion.id ? 'publication-item--removing' : ''}`}
+            >
+              <Link
+                to={`/update-publication/${publicacion.id}`}
+                className="publication-link"
+                onClick={(e) => managing && e.preventDefault()}
+              >
+                <PublicationCard
                   variant="profile"
                   content={getImageUrl(publicacion.content)}
                   title={publicacion.title}
@@ -82,13 +107,35 @@ export function Profile() {
                   platform={publicacion.platform_publication}
                   tag={publicacion.tag2}
                   colorTheme={publicacion.usuario.color_theme}
-              />
-            </Link>
+                />
+              </Link>
+
+              {managing && (
+                <button
+                  type="button"
+                  className="publication-item__delete-btn"
+                  onClick={() => askDelete(publicacion.id)}
+                  aria-label="Eliminar publicación"
+                  title="Eliminar publicación"
+                >
+                  <FontAwesomeIcon icon={faXmark} />
+                </button>
+              )}
+            </div>
           ))
         ) : (
           <p> No publications yet :(</p>
         )}
       </section>
+      <ConfirmModal
+                open={pendingId !== null}
+                message="¿Está seguro que desea eliminar esta publicación?"
+                confirmText="Aceptar"
+                cancelText="Cancelar"
+                loading={deleting}
+                onConfirm={confirmDelete}
+                onCancel={cancelDelete}
+      />
     </>
   );
 

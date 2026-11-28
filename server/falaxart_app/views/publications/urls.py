@@ -9,4 +9,5 @@ urlpatterns = [
     path('publication-obtain/<int:id>/', obtain_publication, name='obtain_publication'),
     path('update-publication/<int:id>', update_publication, name="update_publication"),
     path('publications/', publications, name='publications'),
+    path('delete-publication/<int:id>/', delete_publication),
 ]

@@ -32,3 +32,43 @@
 .publication-link {
     text-decoration: none;
 }
+
+.publication-item {
+    position: relative;
+    transform-origin: center;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* the shrink animation (400ms = ANIMATION_MS in the hook) */
+.publication-item--removing {
+    transform: scale(0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.publication-item__delete-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 5;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(214, 69, 69, 0.95);
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.publication-item__delete-btn:hover {
+    transform: scale(1.15);
+}
+
+.profile-info-container {
+    display: flex;
+    gap: 10px;
+}

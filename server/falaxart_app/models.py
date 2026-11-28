@@ -60,6 +60,7 @@ class Publication(models.Model):
     description = models.TextField(null=True)
     total_likes = models.IntegerField(null=True)
     for_sale = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
 
     def __str__(self):
         return self.title

@@ -18,7 +18,7 @@ def upload_publication(request):
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
 def user_profile_publications(request, id):
-    publication = Publication.objects.filter(usuario=id)
+    publication = Publication.objects.filter(usuario=id, is_active=True)
 
     serializador = PublicationSerializer(publication, many=True)
 
@@ -50,7 +50,7 @@ def update_publication(request, id):
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
 def obtain_publication(request, id):
-    publicacion = get_object_or_404(Publication, id=id)
+    publicacion = get_object_or_404(Publication, id=id, is_active=True)
 
     serializer = PublicationSerializer(instance=publicacion)
 
@@ -61,7 +61,23 @@ def obtain_publication(request, id):
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
 def publications(request):
-    publications = Publication.objects.all().order_by('-created_at')
+    publications = Publication.objects.filter(is_active=True).order_by('-created_at')
     serializer = PublicationSerializer(publications, many=True)
 
     return Response(serializer.data, status=status.HTTP_200_OK)
+
+@api_view(['DELETE'])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def delete_publication(request, id):
+    publicacion = get_object_or_404(Publication, id=id, is_active=True)
+
+    if publicacion.usuario != request.user:
+        return Response(
+            {'error': 'No tienes permiso para eliminar esta publicacion'},
+            status=status.HTTP_403_FORBIDDEN
+        )
+
+    publicacion.is_active = False
+    publicacion.save(update_fields=['is_active'])
+    return Response(status=status.HTTP_204_NO_CONTENT)

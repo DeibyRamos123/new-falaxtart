@@ -1,0 +1,47 @@
+.confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+}
+
+.confirm-box {
+    background: #2a2a2a;
+    color: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    width: min(400px, 90vw);
+    text-align: center;
+}
+
+.confirm-box__message {
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+}
+
+.confirm-box__actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.confirm-box__btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #444;
+    color: #fff;
+    cursor: pointer;
+}
+
+.confirm-box__btn--danger {
+    background: #d64545;
+}
+
+.confirm-box__btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
