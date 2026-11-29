@@ -80,3 +80,16 @@ class Comment(models.Model):
 class Follow(models.Model):
     follower = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='user_follow')
     following = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='user_profile')
+
+
+class Notification(models.Model):
+    TYPE_CHOICES = [('follow', 'Follow')]  # later: ('like', 'Like'), ('comment', 'Comment')
+
+    recipient = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='notifications')
+    actor = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='sent_notifications')
+    type = models.CharField(max_length=20, choices=TYPE_CHOICES, default='follow')
+    is_read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']

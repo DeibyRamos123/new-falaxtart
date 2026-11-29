@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Usuario, Publication, Comment, Follow, Like
+from .models import Usuario, Publication, Comment, Follow, Like, Notification
 from django.contrib.auth.hashers import make_password
 
 class UsuarioSerializer(serializers.ModelSerializer):
@@ -64,3 +64,16 @@ class LikeSerializer(serializers.ModelSerializer):
     class Meta:
         model = Like
         fields = '__all__'
+
+class UserMiniSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Usuario
+        fields = ['id', 'username', 'first_name', 'avatar']
+
+
+class NotificationSerializer(serializers.ModelSerializer):
+    actor = UserMiniSerializer(read_only=True)
+
+    class Meta:
+        model = Notification
+        fields = ['id', 'actor', 'type', 'is_read', 'created_at']
