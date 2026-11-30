@@ -5,24 +5,9 @@ from django.contrib.auth.hashers import make_password
 class UsuarioSerializer(serializers.ModelSerializer):
     class Meta:
         model = Usuario
-        fields = ('id',
-                  'username', 
-                  'password', 
-                  'email', 
-                  'first_name',
-                  'last_name',
-                  'date_birth',
-                  'avatar',
-                  'cover',
-                  'biography',
-                  'premium',
-                  'color_theme',
-                  'background',
-                  'background_divs',
-                  'gradient_theme',
-                  'platform_user'
-                  )
-    
+        fields = '__all__'   # or your list, but include 'role'
+        read_only_fields = ['role', 'banned', 'is_staff', 'is_superuser']
+        extra_kwargs = {'password': {'write_only': True}}
 
 class PublicationSerializer(serializers.ModelSerializer):
     usuario = UsuarioSerializer(read_only=True)

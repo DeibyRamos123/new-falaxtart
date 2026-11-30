@@ -7,6 +7,12 @@ class Role (models.Model):
     code = models.CharField(max_length=3, null=False)
 
 class Usuario(AbstractUser):
+
+    ROLE_CHOICES = [
+        ('user', 'User'),
+        ('staff', 'Staff'),
+        ('admin', 'Admin'),
+    ]
     
     PLATFORM_US = [
         ('playstation', 'Playstation'),
@@ -16,6 +22,7 @@ class Usuario(AbstractUser):
         ('mobile', 'Mobile')
     ];
 
+    role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='user')
     date_birth = models.DateField(null=False)
     biography = models.TextField(default='Hi falaxart!')
     avatar = models.ImageField(upload_to='profile_images/', default='profile_images/default.jpg')
