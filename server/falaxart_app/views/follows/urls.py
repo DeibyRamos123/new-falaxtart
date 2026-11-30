@@ -8,4 +8,5 @@ urlpatterns = [
     path('followers/<int:id>/', get_user_followers, name='user_followers'),
     path('remove-follower/<int:follower_id>/<int:following_id>/', remove_follower, name='remove_followers'),
     path('follow/status/<int:follower_id>/<int:following_id>/', check_follow_status, name='check-follow-status'),
+    path('follow-lists/<str:username>/', follow_lists),
 ]

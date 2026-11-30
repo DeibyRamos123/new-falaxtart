@@ -10,6 +10,7 @@ import { ProfileMenu } from '../ui/ProfileMenu';
 import { useAuth } from '../../features/auth/useAuth';
 import { BACKEND_URL } from '../../services/config';
 import { getImageUrl } from '../../utils/image';
+import NotificationBell from '../../features/notifications/components/NotificationBell';
 
 export function Navigation() {
 
@@ -99,6 +100,9 @@ export function Navigation() {
           {isAuthenticated ? (
             <>
               <Link to='/upload-publication' className='button-upload-work'>Upload</Link>
+
+              <NotificationBell />
+              
               <div
                 className='button-profile-info'
                 onClick={abrirMenu}

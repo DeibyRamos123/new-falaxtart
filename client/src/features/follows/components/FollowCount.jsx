@@ -1,10 +1,14 @@
-import React from 'react'
+import { Link } from 'react-router-dom';
 
-
-export default function FollowCount({userProfileID, fCount, colorCondition}) {
-  return (
-    <div className='followers-box'>
-        <span style={colorCondition} className='followers-box__followers'><b>{fCount}</b> {fCount <= 1  ? 'seguidor' : 'seguidores'}</span>
-    </div>
-  )
+export default function FollowCount({ username, fCount, followingCount, colorCondition }) {
+    return (
+        <div className="follow-count" style={colorCondition}>
+            <Link to={`/profile/${username}/follows/followers`} style={colorCondition}>
+                <strong>{fCount}</strong> Seguidores
+            </Link>
+            <Link to={`/profile/${username}/follows/following`} style={colorCondition}>
+                <strong>{followingCount}</strong> Siguiendo
+            </Link>
+        </div>
+    );
 }

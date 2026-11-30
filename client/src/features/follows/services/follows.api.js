@@ -34,3 +34,7 @@ export const checkFollowStatus = (followerId, followingId) =>
   followApi.get(
     `follow/status/${followerId}/${followingId}/`
   );
+
+export const getFollowLists = (username) => {
+  return followApi.get(`follow-lists/${encodeURIComponent(username)}/`);
+}

@@ -1,0 +1,147 @@
+.notif {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.notif__bell {
+    position: relative;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.notif__badge {
+    position: absolute;
+    top: -6px;
+    right: -4px;
+    background: #d64545;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 1px 6px;
+}
+
+/* the dropdown opens with a fade + small drop */
+.notif__menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: min(340px, 92vw);
+    background: #1f1f1f;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    z-index: 1500;
+    transform-origin: top right;
+    animation: notif-menu-open 0.2s ease-out;
+}
+
+@keyframes notif-menu-open {
+    from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.notif__header {
+    padding: 12px 16px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.notif__list {
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    max-height: 380px;
+    overflow-y: auto; /* also hides the item while it slides in from the left */
+}
+
+.notif__empty {
+    padding: 24px 12px;
+    text-align: center;
+    color: #aaa;
+}
+
+.notif__item {
+    border-radius: 8px;
+    margin-bottom: 4px;
+    overflow: hidden;
+}
+
+.notif__item--unread {
+    background: rgba(93, 63, 211, 0.18);
+    box-shadow: inset 3px 0 0 #5D3FD3;
+}
+
+/* when the menu opens: items appear one after another */
+.notif__item--enter {
+    opacity: 0;
+    animation: notif-enter 0.3s ease-out forwards;
+}
+
+@keyframes notif-enter {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* new notification while the menu is open: slides from left to right at the top */
+.notif__item--slide {
+    animation: notif-slide 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes notif-slide {
+    from { opacity: 0; transform: translateX(-100%); max-height: 0; margin-bottom: 0; }
+    to   { opacity: 1; transform: translateX(0);     max-height: 90px; margin-bottom: 4px; }
+}
+
+.notif__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.notif__link:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.notif__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.notif__text {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.notif__time {
+    display: block;
+    font-size: 0.75rem;
+    color: #aaa;
+}
+
+.notif__all {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.85rem;
+    color: #8f77f0;
+    text-decoration: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.notif__all:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0 0 12px 12px;
+}

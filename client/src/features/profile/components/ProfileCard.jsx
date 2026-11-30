@@ -8,23 +8,23 @@ import { faCrown } from '@fortawesome/free-solid-svg-icons';
 import FollowCount from '../../follows/components/FollowCount';
 import useFollows from '../../follows/hooks/useFollows';
 
-export function ProfileCard({ username, img, coverImg, biography, name, currentUser, premium, colorTheme, bgTheme, bgDivsTheme,glowColor, userID, params, managing, onToggleManaging }) {
+export function ProfileCard({ username, img, coverImg, biography, name, currentUser, premium, colorTheme, bgTheme, bgDivsTheme, glowColor, userID, params, managing, onToggleManaging }) {
 
 
     const [modalState, setModalState] = useState(false);
     const { accessToken, user } = useAuth();
-    const { handleFollow, siguiendo, handleUnfollow, isLoading, fCount } = useFollows(user.id, userID);
+    const { handleFollow, siguiendo, handleUnfollow, isLoading, fCount, followingCount } = useFollows(user.id, userID);
 
     const onClick = () => setModalState(true);
 
     const defaultImg = 'https://i.pinimg.com/736x/7c/ee/6f/7cee6fa507169843e3430a90dd5377d4.jpg';
     const defaultCover = 'https://i.pinimg.com/736x/15/e7/5d/15e75d82a96502ff9a8012a8d3cf7011.jpg';
 
-    const colorCondition = {color: bgDivsTheme == '#ffffff' && bgTheme == '#ffffff' || bgDivsTheme == '#ffffff' || bgTheme == '#ffffff'   ? '#000000' : '#ffffff'}
+    const colorCondition = { color: bgDivsTheme == '#ffffff' && bgTheme == '#ffffff' || bgDivsTheme == '#ffffff' || bgTheme == '#ffffff' ? '#000000' : '#ffffff' }
 
     const borderCondition = {
-        color: bgDivsTheme == '#ffffff' && bgTheme == '#ffffff' || bgDivsTheme == '#ffffff' || bgTheme == '#ffffff'  ? '#000000' : '#ffffff',
-        borderColor: bgDivsTheme == '#ffffff' && bgTheme == '#ffffff' || bgDivsTheme == '#ffffff' || bgTheme == '#ffffff'  ? '#000000' : '#ffffff'
+        color: bgDivsTheme == '#ffffff' && bgTheme == '#ffffff' || bgDivsTheme == '#ffffff' || bgTheme == '#ffffff' ? '#000000' : '#ffffff',
+        borderColor: bgDivsTheme == '#ffffff' && bgTheme == '#ffffff' || bgDivsTheme == '#ffffff' || bgTheme == '#ffffff' ? '#000000' : '#ffffff'
     }
 
 
@@ -45,32 +45,33 @@ export function ProfileCard({ username, img, coverImg, biography, name, currentU
                     <img src={img ? img : defaultImg} alt="profile image" style={{ borderColor: `${colorTheme}` }} className="profile-info__user-img" />
                     <div className="profile-info__user-text">
                         <div className="profile-info__user-text__name-section">
-                            <h3  style={colorCondition} className={`profile-info__name`}>{name ? name : 'John'}</h3>
+                            <h3 style={colorCondition} className={`profile-info__name`}>{name ? name : 'John'}</h3>
                             {premium && <FontAwesomeIcon icon={faCrown} color='#5D3FD3' />}
                         </div>
                         <h4 style={colorCondition} className='profile-info__username'>{username ? `@${username}` : '@JohnDoe'}</h4>
                         <h4 style={colorCondition}>{biography ? biography : 'Hi im new in falaxart :D'}</h4>
 
                         <FollowCount
-                        userProfileID={userID}
-                        colorCondition={colorCondition}
-                        fCount={fCount}
+                            username={username}
+                            colorCondition={colorCondition}
+                            fCount={fCount}
+                            followingCount={followingCount}
                         />
                     </div>
                 </div>
-                <ProfileButtons 
-                userProfileID={userID}
-                currentUser={currentUser}
-                params={params}
-                onClick={onClick}
-                handleFollow={handleFollow}
-                siguiendo={siguiendo}
-                handleUnfollow={handleUnfollow}
-                isLoading={isLoading}
-                accessToken={accessToken}
-                borderCondition={borderCondition}
-                managing={managing}
-                onToggleManage={onToggleManaging}
+                <ProfileButtons
+                    userProfileID={userID}
+                    currentUser={currentUser}
+                    params={params}
+                    onClick={onClick}
+                    handleFollow={handleFollow}
+                    siguiendo={siguiendo}
+                    handleUnfollow={handleUnfollow}
+                    isLoading={isLoading}
+                    accessToken={accessToken}
+                    borderCondition={borderCondition}
+                    managing={managing}
+                    onToggleManage={onToggleManaging}
                 />
             </div>
 

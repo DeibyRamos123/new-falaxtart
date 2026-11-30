@@ -8,6 +8,8 @@ import { Profile } from "./pages/Profile"
 import { PublicationFormPage } from "./pages/PublicationFormPage"
 import { UpdatePublication } from "./features/publications/components/UpdatePublication"
 import { AuthProvider } from "./features/auth/authContext"
+import { Notifications } from "./pages/Notifications"
+import { FollowList } from "./pages/FollowList"
 
 function App() {
 
@@ -22,6 +24,8 @@ function App() {
             <Route path="/home" element={<Home />}/>
             <Route path="/upload-publication" element={<PublicationFormPage/>}/>
             <Route path="/update-publication/:id" element={<UpdatePublication/>} />
+            <Route path="/profile/:username/follows/:tab" element={<FollowList />} />
+            <Route path="/notifications" element={<Notifications />} />
           </Routes>
       </BrowserRouter>
     </AuthProvider>

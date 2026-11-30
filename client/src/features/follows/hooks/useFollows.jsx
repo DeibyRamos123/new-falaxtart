@@ -7,6 +7,7 @@ export default function useFollows(followerId, followingId, params) {
     const [siguiendo, setSiguiendo] = useState(false);
     const [followers, setFollowers] = useState(null);
     const [fCount, setFCount] = useState(0);
+    const [followingCount, setFollowingCount] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
 
 
@@ -21,6 +22,7 @@ export default function useFollows(followerId, followingId, params) {
             setFollowers(response.data);
             // ✅ AGREGAR: Asegurar que fCount se inicialice con el valor del backend
             setFCount(response.data?.followers_count || 0); 
+            setFollowingCount(response.data?.following_count || 0);
         } catch (err) {
             console.error('error al cargar el contenido', err)
         }
@@ -78,5 +80,5 @@ export default function useFollows(followerId, followingId, params) {
         }
     }
 
-    return { handleFollow, siguiendo, handleUnfollow, followers, fCount, isLoading }
+    return { handleFollow, siguiendo, handleUnfollow, followers, fCount,followingCount,isLoading }
 }
