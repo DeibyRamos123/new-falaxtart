@@ -1,5 +1,6 @@
 
 import axios from 'axios'
+import { setAuthInterceptor } from '../../../services/setAuthInterceptor.api';
 
 // CAMBIA ESTO
 const MOBILE_DEBUG = false;
@@ -15,6 +16,8 @@ const BASE_URL = MOBILE_DEBUG
 const accountApi = axios.create({
     baseURL: BASE_URL
 })
+
+setAuthInterceptor(accountApi);
 
 export const changePassword = (data) => accountApi.post('change-password/', data);
 export const getSessions = () => accountApi.get('sessions/');

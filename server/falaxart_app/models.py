@@ -35,6 +35,8 @@ class Usuario(AbstractUser):
     gradient_theme = models.CharField(max_length=20, default='#1B1C1D')
     premium = models.BooleanField(default=False)
     banned = models.BooleanField(default=False)
+    hide_followers = models.BooleanField(default=False)
+    hide_following = models.BooleanField(default=False)
 
     def __str__(self):
         return self.username
