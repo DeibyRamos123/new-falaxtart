@@ -68,7 +68,8 @@ export default function PublicationComments({ user_avatar, publicationUser }) {
                                 <Comment 
                                     key={comentario.id}
                                     userAvatar={getImageUrl(comentario.usuario.avatar)}
-                                    username={comentario.usuario.first_name}
+                                    firstName={comentario.usuario.first_name}
+                                    username={comentario.usuario.username}
                                     comment={comentario.contenido}
                                     colorTheme={comentario.usuario.color_theme}
                                     userID={comentario.usuario.id}

@@ -4,10 +4,10 @@ import { Link } from 'react-router-dom'
 import { ReadMore } from '../../../components/ui/ReadMore'
 import { getTimeAgo } from '../../../utils/platform'
 
-export default function Comment({userAvatar, username, comment, userID, colorTheme, createdAt}) {
+export default function Comment({userAvatar, firstName, username, comment, userID, colorTheme, createdAt}) {
   return (
     <div className='user-comment'>
-        <Link to={`/profile/${userID}`}>
+        <Link to={`/profile/${username}`}>
             <div className='user-comment__avatar-container'>
                 <img 
                 src={userAvatar} 
@@ -20,12 +20,12 @@ export default function Comment({userAvatar, username, comment, userID, colorThe
 
         <div className='user-comment__text-comment'>
             <div className="user-comment__meta">
-                <Link to={`/profile/${userID}`}>
+                <Link to={`/profile/${username}`}>
                     <span
                         className="user-comment__username"
                         style={{ color: colorTheme }}
                     >
-                        {username}
+                        {firstName}
                     </span>
                 </Link>
 
