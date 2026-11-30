@@ -62,3 +62,12 @@ export const updateUserInfo = async (datos, token) => {
     });
 };
 
+export const checkUsername = (username) =>
+    usuariosApi.get('check-username/', { params: { username } });
+
+export const requestPasswordReset = (email) =>
+    usuariosApi.post('password-reset/', { email });
+
+export const confirmPasswordReset = (data) =>
+    usuariosApi.post('password-reset-confirm/', data); // { uid, token, password }
+

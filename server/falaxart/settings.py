@@ -93,6 +93,13 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'falaxart.wsgi.application'
 
+FRONTEND_URL = 'http://localhost:5173'
+DEFAULT_FROM_EMAIL = 'Falaxguild <no-reply@falaxguild.com>'
+PASSWORD_RESET_TIMEOUT = 3600  # the link lasts 1 hour
+
+# Development: the email is printed in the terminal where runserver is running
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
 
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases

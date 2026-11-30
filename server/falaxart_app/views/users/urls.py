@@ -10,4 +10,7 @@ urlpatterns = [
     path('update/', update_profile, name="update_profile"),
     path('me/', me, name='home'),
     path('user-by-username/<str:username>/', obtain_user_by_username),
+    path('check-username/', check_username),
+    path('password-reset/', password_reset_request),
+    path('password-reset-confirm/', password_reset_confirm),
 ]
