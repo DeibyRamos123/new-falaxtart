@@ -7,8 +7,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCrown } from '@fortawesome/free-solid-svg-icons';
 import FollowCount from '../../follows/components/FollowCount';
 import useFollows from '../../follows/hooks/useFollows';
+import RoleBadge from './RoleBadge';
 
-export function ProfileCard({ username, img, coverImg, biography, name, currentUser, premium, colorTheme, bgTheme, bgDivsTheme, glowColor, userID, params, managing, onToggleManaging }) {
+export function ProfileCard({ username, img, coverImg, biography, name, currentUser, premium, colorTheme, bgTheme, bgDivsTheme, glowColor, userID, params, managing, onToggleManaging, role }) {
 
 
     const [modalState, setModalState] = useState(false);
@@ -47,6 +48,7 @@ export function ProfileCard({ username, img, coverImg, biography, name, currentU
                         <div className="profile-info__user-text__name-section">
                             <h3 style={colorCondition} className={`profile-info__name`}>{name ? name : 'John'}</h3>
                             {premium && <FontAwesomeIcon icon={faCrown} color='#5D3FD3' />}
+                            <RoleBadge role={role} />
                         </div>
                         <h4 style={colorCondition} className='profile-info__username'>{username ? `@${username}` : '@JohnDoe'}</h4>
                         <h4 style={colorCondition}>{biography ? biography : 'Hi im new in falaxart :D'}</h4>

@@ -60,6 +60,7 @@ export function Profile() {
           userID={usuario.id}
           username={usuario.username}
           biography={usuario.biography}
+          role={usuario.role}
           img={profileImg}
           coverImg={coverImg}
           name={usuario.first_name}
