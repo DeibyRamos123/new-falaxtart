@@ -1,0 +1,12 @@
+.follow-count {
+    display: flex;
+    gap: 10px;
+}
+.follow-count a {
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.follow-count a:hover {
+    text-decoration: underline;
+}

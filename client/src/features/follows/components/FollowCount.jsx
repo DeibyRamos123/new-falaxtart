@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import '../styles/followCount.css'
 
 export default function FollowCount({ username, fCount, followingCount, colorCondition }) {
     return (
