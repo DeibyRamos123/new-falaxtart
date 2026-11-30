@@ -20,6 +20,9 @@ export function FollowList() {
     if (error) return <p>Ocurrió un error al cargar la lista.</p>;
 
     const list = data[activeTab];
+    const hidden = activeTab === 'followers' ? data.followers_hidden : data.following_hidden;
+
+
 
     return (
         <section className="follow-list">
@@ -30,17 +33,19 @@ export function FollowList() {
                     to={`/profile/${username}/follows/followers`}
                     className={`follow-list__tab ${activeTab === 'followers' ? 'follow-list__tab--active' : ''}`}
                 >
-                    {data.followers.length} Seguidores
+                    {data.followers_hidden ? '🔒' : data.followers.length} Seguidores
                 </Link>
                 <Link
                     to={`/profile/${username}/follows/following`}
                     className={`follow-list__tab ${activeTab === 'following' ? 'follow-list__tab--active' : ''}`}
                 >
-                    {data.following.length} Siguiendo
+                    {data.following_hidden ? '🔒' : data.following.length} Siguiendo
                 </Link>
             </div>
 
-            {list.length === 0 ? (
+            {hidden ? (
+                <p className="follow-list__empty">This user keeps this list private</p>
+            ) : list.length === 0 ? (
                 <p className="follow-list__empty">
                     {activeTab === 'followers' ? 'Aún no tiene seguidores' : 'Aún no sigue a nadie'}
                 </p>
