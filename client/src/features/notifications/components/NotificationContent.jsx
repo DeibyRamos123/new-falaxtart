@@ -16,6 +16,8 @@ function getMessage(n) {
             return <>{user} your {title} has been uploaded successfully</>;
         case 'new_publication':
             return <>{user} published {title}</>;
+        case 'comment':
+            return <>{user} commented on your publication {title}</>;
         case 'follow':
         default:
             return <>{user} empezó a seguirte</>;

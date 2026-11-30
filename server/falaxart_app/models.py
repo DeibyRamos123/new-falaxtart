@@ -87,6 +87,7 @@ class Notification(models.Model):
         ('follow', 'Follow'),
         ('new_publication', 'New publication'),            # someone you follow published
         ('publication_uploaded', 'Publication uploaded'),  # your own publication was uploaded
+        ('comment', 'Comment')
     ]
 
     recipient = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='notifications')
@@ -94,6 +95,10 @@ class Notification(models.Model):
     type = models.CharField(max_length=30, choices=TYPE_CHOICES, default='follow')
     publication = models.ForeignKey(
         'Publication', null=True, blank=True,
+        on_delete=models.CASCADE, related_name='notifications'
+    )
+    comment = models.ForeignKey(
+        'Comment', null=True, blank=True,
         on_delete=models.CASCADE, related_name='notifications'
     )
     is_read = models.BooleanField(default=False)

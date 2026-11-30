@@ -1,6 +1,6 @@
 from falaxart_app.views.imports import *
 from falaxart_app.serializer import CommentSerializer
-from falaxart_app.models import Comment, Publication
+from falaxart_app.models import Comment, Publication, Notification
 
 @api_view(['GET'])
 @authentication_classes([TokenAuthentication])
@@ -41,8 +41,20 @@ def create_comment(request):
     serializer = CommentSerializer(data=request.data)
 
     if serializer.is_valid():
-        serializer.save(usuario=request.user)
-        return Response({'Comment':serializer.data}, status=status.HTTP_200_OK)
+        comment = serializer.save(usuario=request.user)
+        publication = comment.publication
+
+        # notify the author, but not when they comment on their own publication
+        if publication.usuario != request.user:
+            Notification.objects.create(
+                recipient=publication.usuario,
+                actor=request.user,
+                type='comment',
+                publication=publication,
+                comment=comment,
+            )
+
+        return Response({'Comment': serializer.data}, status=status.HTTP_200_OK)
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
