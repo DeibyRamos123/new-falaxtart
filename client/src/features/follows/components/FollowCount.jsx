@@ -1,15 +1,24 @@
-import { Link } from 'react-router-dom';
-import '../styles/followCount.css'
+import '../styles/followCount.css';
 
-export default function FollowCount({ username, fCount, followingCount, colorCondition }) {
+export default function FollowCount({ fCount, followingCount, colorCondition, onOpen }) {
     return (
         <div className="follow-count" style={colorCondition}>
-            <Link to={`/profile/${username}/follows/followers`} style={colorCondition}>
+            <button
+                type="button"
+                className="follow-count__btn"
+                style={colorCondition}
+                onClick={() => onOpen('followers')}
+            >
                 <strong>{fCount}</strong> Seguidores
-            </Link>
-            <Link to={`/profile/${username}/follows/following`} style={colorCondition}>
+            </button>
+            <button
+                type="button"
+                className="follow-count__btn"
+                style={colorCondition}
+                onClick={() => onOpen('following')}
+            >
                 <strong>{followingCount}</strong> Siguiendo
-            </Link>
+            </button>
         </div>
     );
 }

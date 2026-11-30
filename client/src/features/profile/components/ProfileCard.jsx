@@ -8,6 +8,7 @@ import { faCrown } from '@fortawesome/free-solid-svg-icons';
 import FollowCount from '../../follows/components/FollowCount';
 import useFollows from '../../follows/hooks/useFollows';
 import RoleBadge from './RoleBadge';
+import FollowListModal from '../../follows/components/FollowListModal';
 
 export function ProfileCard({ username, img, coverImg, biography, name, currentUser, premium, colorTheme, bgTheme, bgDivsTheme, glowColor, userID, params, managing, onToggleManaging, role }) {
 
@@ -15,6 +16,7 @@ export function ProfileCard({ username, img, coverImg, biography, name, currentU
     const [modalState, setModalState] = useState(false);
     const { accessToken, user } = useAuth();
     const { handleFollow, siguiendo, handleUnfollow, isLoading, fCount, followingCount } = useFollows(user.id, userID);
+    const [followModal, setFollowModal] = useState({ open: false, tab: 'followers' });
 
     const onClick = () => setModalState(true);
 
@@ -54,11 +56,12 @@ export function ProfileCard({ username, img, coverImg, biography, name, currentU
                         <h4 style={colorCondition}>{biography ? biography : 'Hi im new in falaxart :D'}</h4>
 
                         <FollowCount
-                            username={username}
                             colorCondition={colorCondition}
                             fCount={fCount}
                             followingCount={followingCount}
+                            onOpen={(tab) => setFollowModal({ open: true, tab })}
                         />
+
                     </div>
                 </div>
                 <ProfileButtons
@@ -89,6 +92,13 @@ export function ProfileCard({ username, img, coverImg, biography, name, currentU
                 bgDivsTheme={bgDivsTheme}
                 gradientTheme={bgTheme}
             />
+            {followModal.open && (
+                <FollowListModal
+                    username={username}
+                    initialTab={followModal.tab}
+                    onClose={() => setFollowModal((prev) => ({ ...prev, open: false }))}
+                />
+            )}
         </section>
     )
 }
