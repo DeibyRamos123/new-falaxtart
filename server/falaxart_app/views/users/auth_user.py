@@ -1,6 +1,7 @@
 from falaxart_app.views.imports import *
 from falaxart_app.serializer import UsuarioSerializer, RegisterSerializer
-from falaxart_app.models import Usuario
+from falaxart_app.models import Usuario, UserSession
+from falaxart_app.authentication import create_session
 from rest_framework.permissions import AllowAny
 from django.conf import settings
 from django.core.mail import send_mail
@@ -15,9 +16,9 @@ def register(request):
     serializer = RegisterSerializer(data=request.data)
     if serializer.is_valid():
         usuario = serializer.save()
-        token = Token.objects.create(user=usuario)
+        token = create_session(request, usuario)  # CHANGED: one session per login
         return Response(
-            {'token': token.key, 'user': UsuarioSerializer(usuario).data},
+            {'token': token, 'user': UsuarioSerializer(usuario).data},  # CHANGED: token, not token.key
             status=status.HTTP_201_CREATED
         )
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
@@ -33,17 +34,22 @@ def check_username(request):
     return Response({'available': not taken})
 
 
-@api_view(['POST']) 
+@api_view(['POST'])
+@authentication_classes([])
+@permission_classes([AllowAny])
 def login(request):
-    usuario = get_object_or_404(Usuario, username=request.data['username'])
+    username = request.data.get('username', '')
+    password = request.data.get('password', '')
 
-    if not usuario.check_password(request.data['password']):
-        return Response({'error':'inavlid password'}, status=status.HTTP_400_BAD_REQUEST)
+    usuario = get_object_or_404(Usuario, username=username)
 
-    token, created = Token.objects.get_or_create(user=usuario)
+    if not usuario.check_password(password):
+        return Response({'error': 'invalid password'}, status=status.HTTP_400_BAD_REQUEST)
+
+    token = create_session(request, usuario)  # CHANGED
     serializador = UsuarioSerializer(instance=usuario)
 
-    return Response({"token":token.key, "user":serializador.data}, status=status.HTTP_200_OK)
+    return Response({'token': token, 'user': serializador.data}, status=status.HTTP_200_OK)
 
 @api_view(['POST'])
 @authentication_classes([])

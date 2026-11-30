@@ -109,15 +109,20 @@ def remove_follower(request, follower_id, following_id):
 @permission_classes([IsAuthenticated])
 def follow_lists(request, username):
     user = get_object_or_404(Usuario, username=username)
+    is_owner = request.user == user
 
-    # careful with the related_names of your Follow model:
-    # user_follow  -> Follow rows where the user is the "follower"
-    # user_profile -> Follow rows where the user is the "following"
-    followers = Usuario.objects.filter(user_follow__following=user)
-    following = Usuario.objects.filter(user_profile__follower=user)
+    followers_hidden = user.hide_followers and not is_owner
+    following_hidden = user.hide_following and not is_owner
 
     ctx = {'request': request}
+    followers = [] if followers_hidden else UserMiniSerializer(
+        Usuario.objects.filter(user_follow__following=user), many=True, context=ctx).data
+    following = [] if following_hidden else UserMiniSerializer(
+        Usuario.objects.filter(user_profile__follower=user), many=True, context=ctx).data
+
     return Response({
-        'followers': UserMiniSerializer(followers, many=True, context=ctx).data,
-        'following': UserMiniSerializer(following, many=True, context=ctx).data,
+        'followers': followers,
+        'following': following,
+        'followers_hidden': followers_hidden,
+        'following_hidden': following_hidden,
     }, status=status.HTTP_200_OK)

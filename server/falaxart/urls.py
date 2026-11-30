@@ -9,7 +9,8 @@ urlpatterns = [
     path('falaxart/api/publications/v1/', include('falaxart_app.views.publications.urls')),
     path('falaxart/api/comments/v1/', include('falaxart_app.views.comments.urls')),
     path('falaxart/api/follows/v1/', include('falaxart_app.views.follows.urls')),
-    path('falaxart/api/notifications/v1/', include('falaxart_app.views.notifications.urls'))
+    path('falaxart/api/notifications/v1/', include('falaxart_app.views.notifications.urls')),
+    path('falaxart/api/account/v1/', include('falaxart_app.views.account.urls')),
 ]
 
 if settings.DEBUG:

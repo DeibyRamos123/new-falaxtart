@@ -2,25 +2,23 @@ from falaxart_app.views.imports import *
 from falaxart_app.serializer import CommentSerializer
 from falaxart_app.models import Comment, Publication, Notification
 
+
 @api_view(['GET'])
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
-def comments(requets):
+def comments(request):  # FIXED: was "requets"
     comments = Comment.objects.all().order_by('-created_at')
     serializer = CommentSerializer(comments, many=True)
-
     return Response(serializer.data, status=status.HTTP_200_OK)
 
 
 @api_view(['GET'])
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
-def obtain_comment_publication(request, pub_id): 
+def obtain_comment_publication(request, pub_id):
     comments = Comment.objects.filter(publication_id=pub_id).order_by('-created_at')
     serializer = CommentSerializer(comments, many=True)
-
     return Response(serializer.data, status=status.HTTP_200_OK)
-
 
 
 @api_view(['GET'])
@@ -28,9 +26,7 @@ def obtain_comment_publication(request, pub_id):
 @permission_classes([IsAuthenticated])
 def obtain_comment(request, id):
     comment = get_object_or_404(Comment, id=id)
-
     serializer = CommentSerializer(instance=comment)
-
     return Response(serializer.data, status=status.HTTP_200_OK)
 
 
@@ -62,11 +58,13 @@ def create_comment(request):
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
 def delete_comment(request, id):
-    comment =  get_object_or_404(Comment, id=id)
+    comment = get_object_or_404(Comment, id=id)
 
-    if comment.user == request.user:
-        comment.delete() # eliminamos directamente
-    else:
-        return Response({'message': 'No cuentas con los permisos para realizar esta acción'}, status=403)
+    if comment.usuario != request.user:  # FIXED: was comment.user
+        return Response(
+            {'message': 'No cuentas con los permisos para realizar esta acción'},
+            status=status.HTTP_403_FORBIDDEN
+        )
 
-    return Response({"message": "Comentario eliminado correctamente"}, status=204)
+    comment.delete()  # its notification is deleted too (on_delete=CASCADE)
+    return Response(status=status.HTTP_204_NO_CONTENT)

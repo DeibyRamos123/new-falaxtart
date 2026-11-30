@@ -96,3 +96,8 @@ class RegisterSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         # create_user hashes the password. The raw password is never saved.
         return Usuario.objects.create_user(**validated_data)
+
+class PrivacySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Usuario
+        fields = ['hide_followers', 'hide_following']

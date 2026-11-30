@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from django.utils import timezone
 
 # Create your models here.
 class Role (models.Model):
@@ -37,6 +38,17 @@ class Usuario(AbstractUser):
 
     def __str__(self):
         return self.username
+
+class UserSession(models.Model):
+    user = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='auth_sessions')
+    key_hash = models.CharField(max_length=64, unique=True)  # the token is stored hashed
+    device = models.CharField(max_length=150, blank=True)
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    last_used = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ['-last_used']
 
 
 class Publication(models.Model):
