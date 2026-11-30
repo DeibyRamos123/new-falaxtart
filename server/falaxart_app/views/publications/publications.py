@@ -1,6 +1,6 @@
 from falaxart_app.views.imports import *
 from falaxart_app.serializer import UsuarioSerializer, PublicationSerializer, CommentSerializer
-from falaxart_app.models import Publication
+from falaxart_app.models import Publication, Follow, Notification
 
 @api_view(['POST'])
 @authentication_classes([TokenAuthentication])
@@ -9,8 +9,33 @@ def upload_publication(request):
     serializador = PublicationSerializer(data=request.data)
 
     if serializador.is_valid():
-        serializador.save(usuario=request.user)
-        return Response({"publication":serializador.data}, status=status.HTTP_201_CREATED)
+        publication = serializador.save(usuario=request.user)
+
+        # 1. notification for the author: "your publication was uploaded"
+        notifications = [
+            Notification(
+                recipient=request.user,
+                actor=request.user,
+                type='publication_uploaded',
+                publication=publication,
+            )
+        ]
+
+        # 2. notification for every follower: "someone you follow published"
+        follower_ids = Follow.objects.filter(following=request.user).values_list('follower_id', flat=True)
+        notifications += [
+            Notification(
+                recipient_id=follower_id,
+                actor=request.user,
+                type='new_publication',
+                publication=publication,
+            )
+            for follower_id in follower_ids
+        ]
+
+        Notification.objects.bulk_create(notifications)
+
+        return Response({"publication": serializador.data}, status=status.HTTP_201_CREATED)
     return Response(serializador.errors, status=status.HTTP_400_BAD_REQUEST)
 
 

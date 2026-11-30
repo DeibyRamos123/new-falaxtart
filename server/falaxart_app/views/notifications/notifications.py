@@ -6,7 +6,12 @@ from falaxart_app.serializer import NotificationSerializer
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
 def list_notifications(request):
-    qs = Notification.objects.filter(recipient=request.user).select_related('actor')[:50]
+    qs = (
+        Notification.objects
+        .filter(recipient=request.user)
+        .exclude(publication__is_active=False)
+        .select_related('actor', 'publication')[:50]
+    )
     data = NotificationSerializer(qs, many=True, context={'request': request}).data
     return Response(data, status=status.HTTP_200_OK)
 

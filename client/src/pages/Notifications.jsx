@@ -4,6 +4,7 @@ import { getNotifications, markNotificationsRead } from '../features/notificatio
 import { getImageUrl } from '../utils/image';
 import { timeAgo } from '../utils/timeAgo';
 import '../features/notifications/styles/notifications.css';
+import NotificationContent from '../features/notifications/components/NotificationContent';
 
 export function Notifications() {
     const [items, setItems] = useState([]);
@@ -36,13 +37,7 @@ export function Notifications() {
                 <ul className="notifications__list">
                     {items.map((n) => (
                         <li key={n.id} className={`notification ${n.is_read ? '' : 'notification--unread'}`}>
-                            <Link to={`/profile/${n.actor.username}`} className="notification__link">
-                                <img src={getImageUrl(n.actor.avatar)} alt="" className="notification__avatar" />
-                                <p className="notification__text">
-                                    <strong>@{n.actor.username}</strong> empezó a seguirte
-                                    <span className="notification__time">{timeAgo(n.created_at)}</span>
-                                </p>
-                            </Link>
+                              <NotificationContent notification={n} className="notification__link" />
                         </li>
                     ))}
                 </ul>

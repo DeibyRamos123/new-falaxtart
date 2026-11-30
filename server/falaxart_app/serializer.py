@@ -70,10 +70,16 @@ class UserMiniSerializer(serializers.ModelSerializer):
         model = Usuario
         fields = ['id', 'username', 'first_name', 'avatar']
 
+class PublicationMiniSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Publication
+        fields = ['id', 'title']
+
 
 class NotificationSerializer(serializers.ModelSerializer):
     actor = UserMiniSerializer(read_only=True)
+    publication = PublicationMiniSerializer(read_only=True)
 
     class Meta:
         model = Notification
-        fields = ['id', 'actor', 'type', 'is_read', 'created_at']
+        fields = ['id', 'actor', 'type', 'publication', 'is_read', 'created_at']

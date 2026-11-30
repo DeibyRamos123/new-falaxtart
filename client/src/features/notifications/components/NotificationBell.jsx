@@ -6,6 +6,7 @@ import { useNotifications } from '../hooks/useNotifications';
 import { getImageUrl } from '../../../utils/image';
 import { timeAgo } from '../../../utils/timeAgo';
 import '../styles/notificationBell.css';
+import NotificationContent from './NotificationContent';
 
 export default function NotificationBell() {
     const { items, open, unreadCount, highlightIds, newIds, toggleMenu, closeMenu } = useNotifications();
@@ -62,21 +63,11 @@ export default function NotificationBell() {
                                     className={`notif__item ${animation} ${highlightIds.includes(n.id) ? 'notif__item--unread' : ''}`}
                                     style={isNew ? undefined : { animationDelay: `${Math.min(index, 8) * 50}ms` }}
                                 >
-                                    <Link
-                                        to={`/profile/${n.actor.username}`}
+                                    <NotificationContent
+                                        notification={n}
                                         className="notif__link"
                                         onClick={closeMenu}
-                                    >
-                                        <img
-                                            src={getImageUrl(n.actor.avatar)}
-                                            alt=""
-                                            className="notif__avatar"
-                                        />
-                                        <p className="notif__text">
-                                            <strong>@{n.actor.username}</strong> empezó a seguirte
-                                            <span className="notif__time">{timeAgo(n.created_at)}</span>
-                                        </p>
-                                    </Link>
+                                    />
                                 </li>
                             );
                         })}
