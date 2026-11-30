@@ -9,6 +9,7 @@ import PasswordChecklist from './PasswordChecklist';
 import UsernameStatus from './UsernameStatus';
 import '../../../styles/Forms.css';
 import '../styles/authForms.css';
+import PasswordInput from './PasswordInput';
 
 const REQUIRED = 'This field is required';
 
@@ -70,8 +71,12 @@ export default function SignupModal({ open, onClose }) {
 
                     <div className="login-form__group">
                         <label>Password</label>
-                        <input type="password" placeholder="Password" className="login-form__input" autoComplete="new-password"
-                            {...register('password', { required: REQUIRED })} />
+                        <PasswordInput
+                            placeholder="Password"
+                            className="login-form__input"
+                            autoComplete="new-password"
+                            {...register('password', { required: REQUIRED })}
+                        />
                         <PasswordChecklist value={password} />
                         {fieldError('password')}
                     </div>

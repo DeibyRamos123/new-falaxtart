@@ -5,6 +5,7 @@ import { ModalForm } from '../../../components/ui/ModalForm';
 import { loginUsuario } from '../../../services/usuarios.api';
 import { useAuth } from '../useAuth';
 import '../../../styles/Forms.css';
+import PasswordInput from './PasswordInput';
 
 export default function LoginModal({ open, onClose }) {
     const navigate = useNavigate();
@@ -50,8 +51,12 @@ export default function LoginModal({ open, onClose }) {
                     <div className="login-form__group">
                         <label>Password</label>
                         {errors.password && <span className="login-form__error">This field is required</span>}
-                        <input type="password" placeholder="Password" className="login-form__input"
-                            {...register('password', { required: true })} />
+                        <PasswordInput
+                            placeholder="Password"
+                            className="login-form__input"
+                            autoComplete="current-password"
+                            {...register('password', { required: true })}
+                        />
                         <Link to="/forgot-password" className="login-form__forgot" onClick={onClose}>
                             Forgot your password?
                         </Link>

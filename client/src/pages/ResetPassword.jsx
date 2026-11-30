@@ -4,6 +4,7 @@ import { confirmPasswordReset } from '../services/usuarios.api';
 import { isPasswordValid } from '../features/auth/utils/passwordRules';
 import PasswordChecklist from '../features/auth/components/PasswordChecklist';
 import '../features/auth/styles/authForms.css';
+import PasswordInput from '../features/auth/components/PasswordInput';
 
 export function ResetPassword() {
     const { uid, token } = useParams();
@@ -44,14 +45,14 @@ export function ResetPassword() {
             <form className="login-form" onSubmit={handleSubmit}>
                 <div className="login-form__group">
                     <label>New password</label>
-                    <input type="password" className="login-form__input" autoComplete="new-password"
+                    <PasswordInput type="password" className="login-form__input" autoComplete="new-password"
                         value={password} onChange={(e) => setPassword(e.target.value)} />
                     <PasswordChecklist value={password} />
                 </div>
 
                 <div className="login-form__group">
                     <label>Repeat password</label>
-                    <input type="password" className="login-form__input" autoComplete="new-password"
+                    <PasswordInput type="password" className="login-form__input" autoComplete="new-password"
                         value={confirm} onChange={(e) => setConfirm(e.target.value)} />
                     {confirm && !matches && <span className="login-form__error">Passwords do not match</span>}
                 </div>

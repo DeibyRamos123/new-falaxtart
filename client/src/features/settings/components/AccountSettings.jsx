@@ -6,6 +6,7 @@ import Toast from '../../../components/ui/Toast';
 import useToast from '../../../hooks/useToast';
 import '../../../styles/Forms.css';
 import '../../auth/styles/authForms.css';
+import PasswordInput from '../../auth/components/PasswordInput';
 
 const EMPTY = { current: '', next: '', confirm: '' };
 
@@ -48,14 +49,14 @@ export default function AccountSettings() {
             <form className="login-form" onSubmit={handleSubmit}>
                 <div className="login-form__group">
                     <label>Current password</label>
-                    <input type="password" name="current" className="login-form__input"
+                    <PasswordInput type="password" name="current" className="login-form__input"
                         autoComplete="current-password" value={form.current} onChange={handleChange} />
                     {errors.current && <span className="login-form__error">{errors.current}</span>}
                 </div>
 
                 <div className="login-form__group">
                     <label>New password</label>
-                    <input type="password" name="next" className="login-form__input"
+                    <PasswordInput type="password" name="next" className="login-form__input"
                         autoComplete="new-password" value={form.next} onChange={handleChange} />
                     <PasswordChecklist value={form.next} />
                     {errors.next && <span className="login-form__error">{errors.next}</span>}
@@ -63,7 +64,7 @@ export default function AccountSettings() {
 
                 <div className="login-form__group">
                     <label>Repeat new password</label>
-                    <input type="password" name="confirm" className="login-form__input"
+                    <PasswordInput type="password" name="confirm" className="login-form__input"
                         autoComplete="new-password" value={form.confirm} onChange={handleChange} />
                     {form.confirm && !matches && (
                         <span className="login-form__error">Passwords do not match</span>
