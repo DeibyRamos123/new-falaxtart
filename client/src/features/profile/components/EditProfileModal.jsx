@@ -73,7 +73,7 @@ export function EditProfileModal({ username, biography, img, coverImg, name, mod
             </form>
             <PremiumCard
                 img={img}
-                coverImg={coverImg}
+                coverImg={previewCover}
                 register={register}
                 colorTheme={colorTheme}
                 gradientTheme={gradientTheme}

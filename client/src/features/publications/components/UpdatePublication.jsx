@@ -49,9 +49,6 @@ export function UpdatePublication() {
 
     const user_avatar = getImageUrl(publicationUser.avatar);
 
-    const { loading: authLoading, user } = useAuth();
-    console.log({ authLoading, user, loadingPublication, publication, isDifferentUser });
-
     return (
         <section className="publication-section">
             <Toast toast={toast} />

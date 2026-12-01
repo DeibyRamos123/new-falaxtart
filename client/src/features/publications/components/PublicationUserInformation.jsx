@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { getTimeAgo } from '../../../utils/platform'
+import SafeImage from '../../../components/ui/SafeImage'
 
 export function PublicationUserInformation({ userAvatar, publicationUser, createdAt}) {
 
@@ -7,7 +8,7 @@ export function PublicationUserInformation({ userAvatar, publicationUser, create
         <div className="publication-user__temp">
             <div className="publication-user-section__avatar__temp" style={{ borderColor: `${publicationUser.color_theme}` }} >
                 <Link to={`/profile/${publicationUser.username}`}>
-                    <img
+                    <SafeImage
                         src={userAvatar}
                         alt={publicationUser.username}
                         className="user__avatar__temp"

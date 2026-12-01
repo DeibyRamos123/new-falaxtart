@@ -1,91 +1,40 @@
-.publication-section{
-    margin-top: 30px;
-    display: flex;
-    gap: 20px;
+/* ===== Layout ===== */
+.publication-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 24px;
+    align-items: start;
     width: 100%;
-    justify-content: center;
+    max-width: 1280px;
+    margin: 24px auto;
+    padding: 0 16px;
+    box-sizing: border-box;
 }
-
 
 .publication {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 5px;
+    gap: 14px;
+    min-width: 0;
 }
 
+/* ===== Image ===== */
 .publication-image-container {
-    position: relative; /* needed for the pencil button */
-    width: 800px;
-    height: 500px;
-    background-color: #333;
-    border-radius: 12px;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: 70vh;
+    background: #1a1a1a;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    overflow: hidden;
 }
 
-.publication-image-container__publication-img{
+.publication-image-container__publication-img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    border-radius: 12px;
-}
-
-.publication-text-context {
-    background-color: #333;
-    width: 100%;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-.publication-title__label {
-    font-size: 11px;
-    color: #ccc;
-}
-
-.publication-description {
-    border-radius: 3px;
-    margin-bottom: 10px;
-}
-
-.publication-title-button {
-    display: flex;
-    justify-content: space-between;
-}
-
-.publication-user__temp {
-    width: 100%;
-    background-color: #333;
-    border-radius: 12px;
-    padding: 20px;
-    display: flex;
-    gap: 10px;
-}
-
-.publication-user-section__avatar__temp{
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    border: 2px solid #fff;
-}
-
-.user__avatar__temp {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.user-first-name__temp {
-    font-size: 1.1rem;
-    font-weight: 400;
-}
-
-.user-username__temp {
-    font-size: 0.8rem;
-}
-
-.publication-creation-date {
-    font-size: 0.8rem;
-    color: #BDBDBD;
+    display: block;
 }
 
 .publication-image-container__edit-btn {
@@ -99,7 +48,7 @@
     justify-content: center;
     border: none;
     border-radius: 50%;
-    background-color: rgba(0, 0, 0, 0.65);
+    background: rgba(0, 0, 0, 0.65);
     color: #fff;
     cursor: pointer;
     backdrop-filter: blur(4px);
@@ -107,40 +56,128 @@
 }
 
 .publication-image-container__edit-btn:hover {
-    background-color: rgba(93, 63, 211, 0.9);
+    background: rgba(93, 63, 211, 0.9);
     transform: scale(1.08);
 }
 
-/* Edit mode */
+/* ===== Author card ===== */
+.publication-user__temp {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 18px;
+    background: #2b2b2b;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+}
+
+.publication-user-section__avatar__temp {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+.user__avatar__temp {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.user-first-name__temp {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.user-username__temp {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+.publication-creation-date {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    color: #bdbdbd;
+}
+
+/* ===== Title and description ===== */
+.publication-text-context {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background: #2b2b2b;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+}
+
+.publication-title-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.publication-title {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.publication-description {
+    margin: 12px 0 0;
+    color: #d0d0d0;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.publication-title__label {
+    font-size: 11px;
+    color: #ccc;
+}
+
+/* ===== Edit mode ===== */
 .publication-title--edit,
 .publication-description--edit {
     width: 100%;
-    background-color: #222;
+    box-sizing: border-box;
+    background: #1f1f1f;
     color: #fff;
     border: 1px solid #555;
-    border-radius: 6px;
-    padding: 8px 10px;
+    border-radius: 8px;
+    padding: 10px 12px;
     font-family: inherit;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .publication-title--edit {
+    flex: 1;
     font-size: 1.2rem;
     font-weight: 600;
-    margin-right: 10px;
 }
 
 .publication-description--edit {
     font-size: 1rem;
     resize: vertical;
-    min-height: 90px;
-    margin-top: 10px;
+    min-height: 100px;
 }
 
 .publication-title--edit:focus,
 .publication-description--edit:focus {
     border-color: #5D3FD3;
+    box-shadow: 0 0 0 3px rgba(93, 63, 211, 0.25);
 }
 
 .publication-buttons {
@@ -157,10 +194,48 @@
 .publication-error {
     color: #ff6b6b;
     font-size: 0.9rem;
-    margin-top: 8px;
+    margin-top: 10px;
 }
 
+/* ===== Tablet: one column ===== */
+@media (max-width: 960px) {
+    .publication-section {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 16px;
+    }
+}
 
+/* ===== Phone ===== */
+@media (max-width: 600px) {
+    .publication-section {
+        padding: 0 10px;
+        gap: 14px;
+    }
 
+    .publication-image-container {
+        aspect-ratio: 1 / 1;
+        border-radius: 12px;
+    }
 
+    .publication-user__temp,
+    .publication-text-context {
+        border-radius: 12px;
+        padding: 14px;
+    }
 
+    .publication-title {
+        font-size: 1.25rem;
+    }
+
+    .publication-title-button {
+        flex-direction: column;
+    }
+
+    .publication-buttons {
+        width: 100%;
+    }
+
+    .publication-buttons button {
+        flex: 1;
+    }
+}

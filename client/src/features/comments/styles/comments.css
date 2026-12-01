@@ -1,14 +1,19 @@
 
 .publication-info-section {
     background-color: #2B2B2B;
+    border: 1px solid rgba(255, 255, 255, 0.06);
     padding: 20px;
-    border-radius: 12px;
-    width: 555px;
-    max-height: 725px; /* Solo crece hasta aquí */
-    height: auto;      /* Se ajusta al contenido */
-    display: block;
-    overflow-y: auto;
+    min-height: 320px;
     padding-bottom: 0;
+    border-radius: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+
+    /* stays visible while you scroll the left column */
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
 }
 
 /* 1. Contenedor de la barra (el fondo de la barrita) */
@@ -76,6 +81,7 @@
 }
 
 .user__avatar {
+    object-fit: cover;
     width: 100%;
     height: 100%;
     border-radius: 50%;
@@ -103,6 +109,10 @@
 }
 
 .publication-comment-box__input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    box-sizing: border-box;
     width: 80%;
     height: 38px;
     border-radius: 3px;
@@ -161,6 +171,15 @@
     align-items: flex-start;
     border-bottom: 1px solid #4A4A4A;
     padding-bottom: 10px;
+}
+
+.user-comment:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.comments-count {
+    margin: 12px 0 0;
 }
 
 
@@ -233,6 +252,12 @@
     text-decoration: underline;
 }
 
+@media (max-width: 960px) {
+    .publication-info-section {
+        position: static;
+        max-height: 600px;
+    }
+}
 
 
 

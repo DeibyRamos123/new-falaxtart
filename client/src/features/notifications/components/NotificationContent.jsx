@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { getImageUrl } from '../../../utils/image';
 import { timeAgo } from '../../../utils/timeAgo';
+import SafeImage from '../../../components/ui/SafeImage';
 
 function getLink(n) {
     if (n.publication) return `/update-publication/${n.publication.id}`;
@@ -27,7 +28,7 @@ function getMessage(n) {
 export default function NotificationContent({ notification, className, onClick }) {
     return (
         <Link to={getLink(notification)} className={className} onClick={onClick}>
-            <img src={getImageUrl(notification.actor.avatar)} alt="" className="notif__avatar" />
+            <SafeImage src={getImageUrl(notification.actor.avatar)} alt="" className="notif__avatar" />
             <p className="notif__text">
                 {getMessage(notification)}
                 <span className="notif__time">{timeAgo(notification.created_at)}</span>

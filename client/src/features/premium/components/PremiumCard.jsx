@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import '../styles/PremiumCardProfile.css';
 import { useUpdatePremiumColors } from '../hooks/useUpdatePremiumColors';
+import SafeImage from '../../../components/ui/SafeImage';
 
 export function PremiumCard({ img, coverImg, colorTheme, gradientTheme, bgDivsTheme, setModalState }) {
 
@@ -49,11 +50,11 @@ export function PremiumCard({ img, coverImg, colorTheme, gradientTheme, bgDivsTh
             >
                 {/* ⭐ IMAGEN DE PORTADA REINCORPORADA ⭐ */}
                 <div className='premium-card__preview__cover-container'>
-                    <img src={coverImg} alt="coverImagePreview" className='premium-card__preview__cover' />
+                    <SafeImage src={coverImg} alt="coverImagePreview" className='premium-card__preview__cover' />
                 </div>
                 {/* IMAGEN DE PERFIL */}
                 <div className='premium-card__preview__profile-container'>
-                    <img
+                    <SafeImage
                         src={img}
                         alt="ProfileImagePreview"
                         className='premium-card__preview__profile'

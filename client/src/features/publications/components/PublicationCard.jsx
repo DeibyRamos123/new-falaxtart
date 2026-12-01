@@ -4,6 +4,7 @@ import "../../../styles/common.css";
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { getPlatformColor, getPlatformIcon } from "../../../utils/platform";
+import SafeImage from "../../../components/ui/SafeImage";
 
 export function PublicationCard({
   variant = "feed",
@@ -46,7 +47,7 @@ export function PublicationCard({
 
           {isFeed ? (
             <Link to={`/profile/${usuarioId}`}>
-              <img
+              <SafeImage
                 src={avatar}
                 alt={username}
                 className="user-information__img"
@@ -54,7 +55,7 @@ export function PublicationCard({
               />
             </Link>
           ) : (
-            <img
+            <SafeImage
               src={avatar}
               alt={username}
               className="user-information__img"

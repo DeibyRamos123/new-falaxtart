@@ -5,6 +5,7 @@ import { useFollowLists } from '../hooks/useFollowList';
 import { getImageUrl } from '../../../utils/image';
 import '../styles/followList.css';
 import '../styles/followModal.css';
+import SafeImage from '../../../components/ui/SafeImage';
 
 export default function FollowListModal({ username, initialTab = 'followers', onClose }) {
     const [activeTab, setActiveTab] = useState(initialTab);
@@ -37,7 +38,7 @@ export default function FollowListModal({ username, initialTab = 'followers', on
                 {list.map((u) => (
                     <li key={u.id}>
                         <Link to={`/profile/${u.username}`} className="follow-list__item" onClick={onClose}>
-                            <img src={getImageUrl(u.avatar)} alt={u.username} className="follow-list__avatar" />
+                            <SafeImage src={getImageUrl(u.avatar)} alt={u.username} className="follow-list__avatar" />
                             <div>
                                 <p className="follow-list__name">{u.first_name || u.username}</p>
                                 <p className="follow-list__username">@{u.username}</p>
