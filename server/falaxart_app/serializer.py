@@ -3,14 +3,28 @@ from .models import Usuario, Publication, Comment, Follow, Like, Notification
 from django.contrib.auth.hashers import make_password
 from falaxart_app.validators import validate_strong_password
 
-class UsuarioSerializer(serializers.ModelSerializer):
+DEFAULT_IMAGES = {'profile_images/default.jpg', 'cover_images/default_cover.jpg'}
+
+
+class DefaultImagesToNoneMixin:
+    """If the user still has the default avatar/cover, send null instead of a broken URL."""
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        for field in ('avatar', 'cover'):
+            if field in data:
+                file = getattr(instance, field, None)
+                if not file or file.name in DEFAULT_IMAGES:
+                    data[field] = None
+        return data
+
+class UsuarioSerializer(DefaultImagesToNoneMixin, serializers.ModelSerializer):
     class Meta:
         model = Usuario
         fields = '__all__'   # or your list, but include 'role'
         read_only_fields = ['role', 'banned', 'is_staff', 'is_superuser']
         extra_kwargs = {'password': {'write_only': True}}
 
-class PublicUserSerializer(serializers.ModelSerializer):
+class PublicUserSerializer(DefaultImagesToNoneMixin, serializers.ModelSerializer):
     class Meta:
         model = Usuario
         fields = [
@@ -60,7 +74,7 @@ class LikeSerializer(serializers.ModelSerializer):
         model = Like
         fields = '__all__'
 
-class UserMiniSerializer(serializers.ModelSerializer):
+class UserMiniSerializer(DefaultImagesToNoneMixin, serializers.ModelSerializer):
     class Meta:
         model = Usuario
         fields = ['id', 'username', 'first_name', 'avatar']

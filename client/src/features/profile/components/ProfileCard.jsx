@@ -10,6 +10,8 @@ import useFollows from '../../follows/hooks/useFollows';
 import RoleBadge from './RoleBadge';
 import FollowListModal from '../../follows/components/FollowListModal';
 import { useRequireLogin } from '../../auth/hooks/useRequireLogin';
+import SafeImage from '../../../components/ui/SafeImage';
+import { DEFAULT_COVER, DEFAULT_AVATAR } from '../../../utils/defaults';
 
 export function ProfileCard({ username, img, coverImg, biography, name, currentUser, premium, colorTheme, bgTheme, bgDivsTheme, glowColor, userID, params, managing, onToggleManaging, role }) {
 
@@ -24,9 +26,6 @@ export function ProfileCard({ username, img, coverImg, biography, name, currentU
     const onUnfollow = () => requireLogin() && handleUnfollow();
 
     const onClick = () => setModalState(true);
-
-    const defaultImg = 'https://i.pinimg.com/736x/7c/ee/6f/7cee6fa507169843e3430a90dd5377d4.jpg';
-    const defaultCover = 'https://i.pinimg.com/736x/15/e7/5d/15e75d82a96502ff9a8012a8d3cf7011.jpg';
 
     const colorCondition = { color: bgDivsTheme == '#ffffff' && bgTheme == '#ffffff' || bgDivsTheme == '#ffffff' || bgTheme == '#ffffff' ? '#000000' : '#ffffff' }
 
@@ -46,11 +45,11 @@ export function ProfileCard({ username, img, coverImg, biography, name, currentU
             boxShadow: `0 0 20px ${glowColor}`,
         }}>
             <div className="profile-info__cover">
-                <img src={coverImg ? coverImg : defaultCover} alt="cover" className='profile-info__cover-img' />
+                <SafeImage src={coverImg} fallback={DEFAULT_COVER} alt="cover" className="profile-info__cover-img" />
             </div>
             <div className="profile-info__user-info">
                 <div className="profile-info__user-info-img-text">
-                    <img src={img ? img : defaultImg} alt="profile image" style={{ borderColor: `${colorTheme}` }} className="profile-info__user-img" />
+                    <SafeImage src={img} alt="profile" style={{ borderColor: colorTheme }} className="profile-info__user-img" />
                     <div className="profile-info__user-text">
                         <div className="profile-info__user-text__name-section">
                             <h3 style={colorCondition} className={`profile-info__name`}>{name ? name : 'John'}</h3>

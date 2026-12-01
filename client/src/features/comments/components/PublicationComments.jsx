@@ -10,6 +10,7 @@ import { faChevronDown } from "@fortawesome/free-solid-svg-icons"
 import CommentsToggle from './CommentsToggle'
 import { getImageUrl } from '../../../utils/image'
 import { useRequireLogin } from '../../auth/hooks/useRequireLogin'
+import SafeImage from '../../../components/ui/SafeImage'
 
 export default function PublicationComments({ user_avatar, publicationUser }) {
 
@@ -41,16 +42,12 @@ export default function PublicationComments({ user_avatar, publicationUser }) {
             <div className="publication-user">
                 <div className="publication-user-section__avatar" style={{ borderColor: `${publicationUser.color_theme}` }} >
                     <Link to={`/profile/${publicationUser.username}`}>
-                        <img
-                            src={user_avatar}
-                            alt={publicationUser.username}
-                            className="user__avatar"
-                        />
+                        <SafeImage src={curUserAvatar} alt={user?.username} className="user__avatar" />
                     </Link>
                 </div>
                 <div className="publication-user__names">
-                    <p className="user-first-name">{publicationUser.first_name}</p>
-                    <p className="user-username">{`@${publicationUser.username}`}</p>
+                    <p className="user-first-name">{user.first_name}</p>
+                    <p className="user-username">{`@${user.username}`}</p>
                 </div>
             </div>
 
@@ -60,7 +57,7 @@ export default function PublicationComments({ user_avatar, publicationUser }) {
                         className="publication-user-section__avatar publication-user-section__avatar--small"
                         style={{ borderColor: user?.color_theme }}
                     >
-                        {curUserAvatar && <img src={curUserAvatar} alt={user.username} className="user__avatar" />}
+                       <SafeImage src={curUserAvatar} alt={user?.username} className="user__avatar" />
                     </div>
 
                     <input
