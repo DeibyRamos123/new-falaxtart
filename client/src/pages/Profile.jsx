@@ -12,11 +12,15 @@ import { useManagePublications } from '../features/profile/hooks/useManagePublic
 import ConfirmModal from '../components/ui/confirmModal';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
+import { useAuth } from '../features/auth/useAuth';
 
 export function Profile() {
   const { username } = useParams();
   const { usuario, publicaciones, loading, error } = useProfileData(username);
   const isDifferentUser = useIsDifferentUser(usuario?.id);
+
+  const { user } = useAuth();
+  const isOwner = !!user && !!usuario && user.id === usuario.id;
 
   const {
     items, managing, pendingId, removingId, deleting, toast,
@@ -64,14 +68,14 @@ export function Profile() {
           img={profileImg}
           coverImg={coverImg}
           name={usuario.first_name}
-          currentUser={isDifferentUser}
+          currentUser={!isOwner}
           premium={usuario.premium}
           colorTheme={usuario.color_theme}
           bgTheme={usuario.background}
           bgDivsTheme={usuario.background_divs}
           glowColor={glowColor}
           params={usuario.id}
-          managing={managing}
+          managing={isOwner && managing}
           onToggleManaging={toggleManaging}
         />
       </section>

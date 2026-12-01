@@ -71,3 +71,13 @@ class SessionTokenAuthentication(TokenAuthentication):
 
         # request.auth will be this session, so a view knows which one is the current one
         return (session.user, session)
+
+
+class OptionalSessionAuthentication(SessionTokenAuthentication):
+    """Valid token -> the user. No token or an invalid one -> guest (no 401)."""
+
+    def authenticate(self, request):
+        try:
+            return super().authenticate(request)
+        except exceptions.AuthenticationFailed:
+            return None

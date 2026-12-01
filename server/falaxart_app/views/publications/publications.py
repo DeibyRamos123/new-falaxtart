@@ -1,6 +1,7 @@
 from falaxart_app.views.imports import *
 from falaxart_app.serializer import PublicationSerializer
 from falaxart_app.models import Publication, Follow, Notification
+from rest_framework.permissions import AllowAny
 
 
 @api_view(['POST'])
@@ -39,8 +40,8 @@ def upload_publication(request):
 
 
 @api_view(['GET'])
-@authentication_classes([TokenAuthentication])
-@permission_classes([IsAuthenticated])
+@authentication_classes([OptionalSessionAuthentication])
+@permission_classes([AllowAny])
 def user_profile_publications(request, id):
     publication = Publication.objects.filter(usuario=id, is_active=True)
     serializador = PublicationSerializer(publication, many=True)
@@ -69,8 +70,8 @@ def update_publication(request, id):
 
 
 @api_view(['GET'])
-@authentication_classes([TokenAuthentication])
-@permission_classes([IsAuthenticated])
+@authentication_classes([OptionalSessionAuthentication])
+@permission_classes([AllowAny])
 def obtain_publication(request, id):
     publicacion = get_object_or_404(Publication, id=id, is_active=True)
     serializer = PublicationSerializer(instance=publicacion)
@@ -78,8 +79,8 @@ def obtain_publication(request, id):
 
 
 @api_view(['GET'])
-@authentication_classes([TokenAuthentication])
-@permission_classes([IsAuthenticated])
+@authentication_classes([OptionalSessionAuthentication])
+@permission_classes([AllowAny])
 def publications(request):
     publications = Publication.objects.filter(is_active=True).order_by('-created_at')
     serializer = PublicationSerializer(publications, many=True)

@@ -9,24 +9,20 @@ import { getImageUrl } from '../utils/image';
 
 export function Home() {
   const [publications, setPublications] = useState([]);
-  const [users, setUsers] = useState([]); 
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    async function loadUsuarioInfo() {
+    async function loadPublications() {
       try {
         const response = await ObtainPublications();
         setPublications(response.data);
-        setUsers(response.data.usuario);
-        setLoading(false);
       } catch (error) {
         console.error('Error: ', error);
-        if (error.message && error.response.status == 401) {
-          window.location.href = '/'
-        }
+      } finally {
+        setLoading(false);
       }
     }
-    loadUsuarioInfo();
+    loadPublications();
   }, []);
 
   if (loading) {

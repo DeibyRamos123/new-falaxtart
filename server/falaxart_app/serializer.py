@@ -10,6 +10,15 @@ class UsuarioSerializer(serializers.ModelSerializer):
         read_only_fields = ['role', 'banned', 'is_staff', 'is_superuser']
         extra_kwargs = {'password': {'write_only': True}}
 
+class PublicUserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Usuario
+        fields = [
+            'id', 'username', 'first_name', 'last_name', 'avatar', 'cover',
+            'biography', 'color_theme', 'background', 'background_divs',
+            'gradient_theme', 'platform_user', 'premium', 'role',
+        ]
+
 class PublicationSerializer(serializers.ModelSerializer):
     usuario = UsuarioSerializer(read_only=True)
 

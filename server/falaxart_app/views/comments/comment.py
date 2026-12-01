@@ -1,6 +1,7 @@
 from falaxart_app.views.imports import *
 from falaxart_app.serializer import CommentSerializer
 from falaxart_app.models import Comment, Publication, Notification
+from rest_framework.permissions import AllowAny
 
 
 @api_view(['GET'])
@@ -13,8 +14,8 @@ def comments(request):  # FIXED: was "requets"
 
 
 @api_view(['GET'])
-@authentication_classes([TokenAuthentication])
-@permission_classes([IsAuthenticated])
+@authentication_classes([OptionalSessionAuthentication])
+@permission_classes([AllowAny])
 def obtain_comment_publication(request, pub_id):
     comments = Comment.objects.filter(publication_id=pub_id).order_by('-created_at')
     serializer = CommentSerializer(comments, many=True)
@@ -22,8 +23,8 @@ def obtain_comment_publication(request, pub_id):
 
 
 @api_view(['GET'])
-@authentication_classes([TokenAuthentication])
-@permission_classes([IsAuthenticated])
+@authentication_classes([])
+@permission_classes([AllowAny])
 def obtain_comment(request, id):
     comment = get_object_or_404(Comment, id=id)
     serializer = CommentSerializer(instance=comment)

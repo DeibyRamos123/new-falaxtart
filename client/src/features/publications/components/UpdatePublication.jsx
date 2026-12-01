@@ -12,8 +12,10 @@ import { BACKEND_URL } from '../../../services/config';
 import { PublicationUserInformation } from './PublicationUserInformation';
 import Toast from '../../../components/ui/Toast';
 import { getImageUrl } from '../../../utils/image';
+import { useAuth } from '../../auth/useAuth';
 
 export function UpdatePublication() {
+
     const params = useParams();
     const { publication, publicationUser, loadingPublication } = usePublicationData(params);
     const isDifferentUser = useIsDifferentUser(publicationUser?.id);
@@ -35,6 +37,8 @@ export function UpdatePublication() {
         handleSave,
     } = usePublicationEditor(publication, params.id);
 
+    
+
     if (loadingPublication || isDifferentUser === null || !currentPublication) {
         return (
             <div className="loading-screen">
@@ -44,6 +48,9 @@ export function UpdatePublication() {
     }
 
     const user_avatar = getImageUrl(publicationUser.avatar);
+
+    const { loading: authLoading, user } = useAuth();
+    console.log({ authLoading, user, loadingPublication, publication, isDifferentUser });
 
     return (
         <section className="publication-section">

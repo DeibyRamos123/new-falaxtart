@@ -2,9 +2,9 @@ import { createContext, useState, useEffect } from "react";
 import axios from "axios";
 import { BACKEND_URL } from "../../services/config";
 
-
 export const AuthContext = createContext();
 
+const ME_URL = `${BACKEND_URL}/falaxart/api/users/v1/me/`;
 
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
@@ -14,68 +14,57 @@ export function AuthProvider({ children }) {
     const [accessToken, setAccessToken] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        const token = localStorage.getItem('access_token')
+    const applyUser = (data, token) => {
+        setUser(data);
+        setAccessToken(token);
+        setColorTheme(data.color_theme);
+        setBgTheme(data.background);
+        setBgDivsTheme(data.background_divs);
+    };
 
-        if (token) {
-            axios.get(`${BACKEND_URL}/falaxart/api/users/v1/me/`, {
-                headers: { Authorization: `Token ${token}` }
-            }).then(res => {
-                setUser(res.data);
-                setAccessToken(token);
-                setColorTheme(res.data.color_theme);
-                setBgTheme(res.data.background);
-                setBgDivsTheme(res.data.background_divs);
-            }).catch(() => {
-                setUser(null);
-                localStorage.removeItem('access_token');
-            }).finally(() => {
-                setLoading(false);
-            })
-        }
-    }, [])
-
-    useEffect(() => {
-        const savedUser = localStorage.getItem("user");
-        const savedToken = localStorage.getItem("access_token");
-
-        if (savedUser && savedToken) {
-            setUser(JSON.parse(savedUser));
-            setAccessToken(savedToken);
-        }
-    }, []);
+    const clearSession = () => {
+        setUser(null);
+        setAccessToken(null);
+        localStorage.removeItem('access_token');
+        localStorage.removeItem('user');
+    };
 
     const loadUser = async () => {
         const token = localStorage.getItem('access_token');
         if (!token) {
-            try {
-                res = await axios.get(`${BACKEND_URL}/falaxart/api/users/v1/me/`, {
-                    headers: { Authorization: `Token ${token}` }
-                });
-                setUser(res.data);
-            } catch (err) {
-                setUser(null);
-                localStorage.removeItem('access_token');
-            }
+            setUser(null);
+            setLoading(false);   // guests: nothing to wait for
+            return;
+        }
+
+        try {
+            const res = await axios.get(ME_URL, { headers: { Authorization: `Token ${token}` } });
+            applyUser(res.data, token);
+        } catch {
+            clearSession();
+        } finally {
+            setLoading(false);
         }
     };
 
-    const login = (userData, token) => {
-        setUser(userData);
-        setAccessToken(token);
+    useEffect(() => {
+        loadUser();
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-        localStorage.setItem("user", JSON.stringify(userData));
-        localStorage.setItem('access_token', token);  // <- Esto asegura que keysApi SIEMPRE tenga el token
+    const login = (userData, token) => {
+        localStorage.setItem('access_token', token);
+        applyUser(userData, token);
+        setLoading(false);
     };
 
-    const logout = () => {
-        setUser(null);
-        setAccessToken(null);
-        localStorage.removeItem('access_token');
-    }
+    const logout = () => clearSession();
 
     return (
-        <AuthContext.Provider value={{ user, accessToken, login, logout, loading, isAuthenticated: !!accessToken, loadUser, colorTheme, bgDivsTheme, bgTheme }}>
+        <AuthContext.Provider value={{
+            user, accessToken, login, logout, loading,
+            isAuthenticated: !!accessToken,
+            loadUser, colorTheme, bgDivsTheme, bgTheme,
+        }}>
             {children}
         </AuthContext.Provider>
     );

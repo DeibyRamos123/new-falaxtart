@@ -22,8 +22,8 @@ def follow_profile_user(request):
 
     
 @api_view(['GET'])
-@authentication_classes([TokenAuthentication])
-@permission_classes([IsAuthenticated])
+@authentication_classes([OptionalSessionAuthentication])
+@permission_classes([AllowAny])
 def get_user_followers(request, id):
 
     followers = Follow.objects.filter(following=id)
@@ -105,8 +105,8 @@ def remove_follower(request, follower_id, following_id):
 
 
 @api_view(['GET'])
-@authentication_classes([TokenAuthentication])
-@permission_classes([IsAuthenticated])
+@authentication_classes([OptionalSessionAuthentication])
+@permission_classes([AllowAny])
 def follow_lists(request, username):
     user = get_object_or_404(Usuario, username=username)
     is_owner = request.user == user

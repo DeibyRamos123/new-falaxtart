@@ -49,14 +49,14 @@ export default function AccountSettings() {
             <form className="login-form" onSubmit={handleSubmit}>
                 <div className="login-form__group">
                     <label>Current password</label>
-                    <PasswordInput type="password" name="current" className="login-form__input"
+                    <PasswordInput name="current" className="login-form__input"
                         autoComplete="current-password" value={form.current} onChange={handleChange} />
                     {errors.current && <span className="login-form__error">{errors.current}</span>}
                 </div>
 
                 <div className="login-form__group">
                     <label>New password</label>
-                    <PasswordInput type="password" name="next" className="login-form__input"
+                    <PasswordInput name="next" className="login-form__input"
                         autoComplete="new-password" value={form.next} onChange={handleChange} />
                     <PasswordChecklist value={form.next} />
                     {errors.next && <span className="login-form__error">{errors.next}</span>}
@@ -64,7 +64,7 @@ export default function AccountSettings() {
 
                 <div className="login-form__group">
                     <label>Repeat new password</label>
-                    <PasswordInput type="password" name="confirm" className="login-form__input"
+                    <PasswordInput name="confirm" className="login-form__input"
                         autoComplete="new-password" value={form.confirm} onChange={handleChange} />
                     {form.confirm && !matches && (
                         <span className="login-form__error">Passwords do not match</span>

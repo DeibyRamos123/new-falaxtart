@@ -1,5 +1,5 @@
 from falaxart_app.views.imports import *
-from falaxart_app.serializer import UsuarioSerializer, RegisterSerializer
+from falaxart_app.serializer import UsuarioSerializer, RegisterSerializer, PublicUserSerializer
 from falaxart_app.models import Usuario, UserSession
 from falaxart_app.authentication import create_session
 from rest_framework.permissions import AllowAny
@@ -152,9 +152,9 @@ def update_profile(request): # definimos la función que nos permitira actualiza
 
 
 @api_view(['GET'])
-@authentication_classes([TokenAuthentication])
-@permission_classes([IsAuthenticated])
+@authentication_classes([OptionalSessionAuthentication])
+@permission_classes([AllowAny])
 def obtain_user_by_username(request, username):
     usuario = get_object_or_404(Usuario, username=username)
-    serializer = UsuarioSerializer(instance=usuario)
-    return Response(serializer.data, status=status.HTTP_200_OK)
+    serializer_class = UsuarioSerializer if request.user == usuario else PublicUserSerializer
+    return Response(serializer_class(instance=usuario).data, status=status.HTTP_200_OK)

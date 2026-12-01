@@ -7,7 +7,7 @@ import { useAuth } from '../useAuth';
 import '../../../styles/Forms.css';
 import PasswordInput from './PasswordInput';
 
-export default function LoginModal({ open, onClose }) {
+export default function LoginModal({ open, onClose, redirectTo = '/home' }) {
     const navigate = useNavigate();
     const { login, loadUser } = useAuth();
     const { register, handleSubmit, formState: { errors } } = useForm();
@@ -26,7 +26,7 @@ export default function LoginModal({ open, onClose }) {
                 setSuccess(false);
                 login(user, token);
                 await loadUser();
-                navigate('/home');
+                navigate(redirectTo);
             }, 1000);
         } catch (error) {
             setErrorMessage('Invalid username or password');

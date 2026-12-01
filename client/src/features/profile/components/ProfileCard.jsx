@@ -9,14 +9,19 @@ import FollowCount from '../../follows/components/FollowCount';
 import useFollows from '../../follows/hooks/useFollows';
 import RoleBadge from './RoleBadge';
 import FollowListModal from '../../follows/components/FollowListModal';
+import { useRequireLogin } from '../../auth/hooks/useRequireLogin';
 
 export function ProfileCard({ username, img, coverImg, biography, name, currentUser, premium, colorTheme, bgTheme, bgDivsTheme, glowColor, userID, params, managing, onToggleManaging, role }) {
 
 
     const [modalState, setModalState] = useState(false);
     const { accessToken, user } = useAuth();
-    const { handleFollow, siguiendo, handleUnfollow, isLoading, fCount, followingCount } = useFollows(user.id, userID);
+    const requireLogin = useRequireLogin();
+    const { handleFollow, siguiendo, handleUnfollow, isLoading, fCount, followingCount } = useFollows(user?.id, userID);
     const [followModal, setFollowModal] = useState({ open: false, tab: 'followers' });
+
+    const onFollow = () => requireLogin() && handleFollow();
+    const onUnfollow = () => requireLogin() && handleUnfollow();
 
     const onClick = () => setModalState(true);
 
@@ -69,9 +74,9 @@ export function ProfileCard({ username, img, coverImg, biography, name, currentU
                     currentUser={currentUser}
                     params={params}
                     onClick={onClick}
-                    handleFollow={handleFollow}
+                    handleFollow={onFollow}
                     siguiendo={siguiendo}
-                    handleUnfollow={handleUnfollow}
+                    handleUnfollow={onUnfollow}
                     isLoading={isLoading}
                     accessToken={accessToken}
                     borderCondition={borderCondition}
@@ -79,19 +84,21 @@ export function ProfileCard({ username, img, coverImg, biography, name, currentU
                     onToggleManage={onToggleManaging}
                 />
             </div>
+            {!currentUser && (
+                <EditProfileModal
+                    username={username}
+                    img={img}
+                    coverImg={coverImg}
+                    biography={biography}
+                    name={name}
+                    modalState={modalState}
+                    setModalState={setModalState}
+                    colorTheme={colorTheme}
+                    bgDivsTheme={bgDivsTheme}
+                    gradientTheme={bgTheme}
+                />
+            )}
 
-            <EditProfileModal
-                username={username}
-                img={img}
-                coverImg={coverImg}
-                biography={biography}
-                name={name}
-                modalState={modalState}
-                setModalState={setModalState}
-                colorTheme={colorTheme}
-                bgDivsTheme={bgDivsTheme}
-                gradientTheme={bgTheme}
-            />
             {followModal.open && (
                 <FollowListModal
                     username={username}

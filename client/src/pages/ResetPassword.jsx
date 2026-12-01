@@ -45,14 +45,14 @@ export function ResetPassword() {
             <form className="login-form" onSubmit={handleSubmit}>
                 <div className="login-form__group">
                     <label>New password</label>
-                    <PasswordInput type="password" className="login-form__input" autoComplete="new-password"
+                    <PasswordInput className="login-form__input" autoComplete="new-password"
                         value={password} onChange={(e) => setPassword(e.target.value)} />
                     <PasswordChecklist value={password} />
                 </div>
 
                 <div className="login-form__group">
                     <label>Repeat password</label>
-                    <PasswordInput type="password" className="login-form__input" autoComplete="new-password"
+                    <PasswordInput className="login-form__input" autoComplete="new-password"
                         value={confirm} onChange={(e) => setConfirm(e.target.value)} />
                     {confirm && !matches && <span className="login-form__error">Passwords do not match</span>}
                 </div>
