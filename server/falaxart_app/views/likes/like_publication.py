@@ -1,6 +1,6 @@
 from server.falaxart_app.views.imports import *
-from server.falaxart_app.models import Like
-from server.falaxart_app.serializer import LikeSerializer
+from server.falaxart_app.models.like_models import Like
+from server.falaxart_app.serializers.like_serializer import LikeSerializer
 
 @api_view(['POST'])
 @authentication_classes([TokenAuthentication])

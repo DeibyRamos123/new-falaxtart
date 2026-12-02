@@ -1,6 +1,8 @@
 from falaxart_app.views.imports import *
-from falaxart_app.serializer import PublicationSerializer
-from falaxart_app.models import Publication, Follow, Notification
+from falaxart_app.serializers.publication_serializer import PublicationSerializer
+from falaxart_app.models.publication_models import Publication
+from falaxart_app.models.follow_models import Follow
+from falaxart_app.models.notification_models import Notification
 from rest_framework.permissions import AllowAny
 
 

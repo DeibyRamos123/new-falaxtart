@@ -6,7 +6,7 @@ from django.utils import timezone
 from rest_framework import exceptions
 from rest_framework.authentication import TokenAuthentication
 
-from falaxart_app.models import UserSession
+from falaxart_app.models.user_models import UserSession
 
 
 def hash_token(raw_key):

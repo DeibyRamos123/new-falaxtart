@@ -1,6 +1,9 @@
 from falaxart_app.views.imports import *
-from falaxart_app.models import Follow, Notification, Usuario
-from falaxart_app.serializer import FollowSerializer, UserMiniSerializer
+from falaxart_app.models.follow_models import Follow
+from falaxart_app.models.user_models import Usuario
+from falaxart_app.models.notification_models import Notification
+from falaxart_app.serializers.follow_serializer import FollowSerializer
+from falaxart_app.serializers.user_serializers import UserMiniSerializer
 
 
 

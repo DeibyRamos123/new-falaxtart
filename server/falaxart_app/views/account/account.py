@@ -1,7 +1,7 @@
 from django.core.exceptions import ValidationError as DjangoValidationError
 from falaxart_app.views.imports import *
-from falaxart_app.models import UserSession
-from falaxart_app.serializer import PrivacySerializer
+from falaxart_app.models.user_models import UserSession
+from falaxart_app.serializers.auth_serializer import PrivacySerializer
 from falaxart_app.validators import validate_strong_password
 
 

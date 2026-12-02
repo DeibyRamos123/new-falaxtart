@@ -1,6 +1,6 @@
 from falaxart_app.views.imports import *
-from falaxart_app.models import Notification
-from falaxart_app.serializer import NotificationSerializer
+from falaxart_app.models.notification_models import Notification
+from falaxart_app.serializers.notification_serializer import NotificationSerializer
 
 @api_view(['GET'])
 @authentication_classes([TokenAuthentication])

@@ -1,6 +1,7 @@
 from falaxart_app.views.imports import *
-from falaxart_app.serializer import CommentSerializer
-from falaxart_app.models import Comment, Publication, Notification
+from falaxart_app.serializers.comment_serializer import CommentSerializer
+from falaxart_app.models.comment_models import Comment
+from falaxart_app.models.notification_models import Notification
 from django.utils import timezone
 
 

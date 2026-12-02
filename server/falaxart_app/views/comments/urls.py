@@ -10,5 +10,4 @@ urlpatterns = [
     path('comments-publication/<int:pub_id>', obtain_comment_publication, name='get_publications_comments'),
     path('delete-comment/<int:id>/', delete_comment),
     path('update-comment/<int:id>/', update_comment),
-
 ]
