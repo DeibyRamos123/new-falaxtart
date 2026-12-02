@@ -18,10 +18,7 @@ const commentsApi = axios.create({
 
 setAuthInterceptor(commentsApi);
 
-export const createComment = (data) => {
-  return commentsApi.post('create-comment/', data);
-}
-
-export const getComments = (id) => {
-  return commentsApi.get(`comments-publication/${id}`);
-}
+export const createComment = (data) => { return commentsApi.post('create-comment/', data); }
+export const getComments = (id) => { return commentsApi.get(`comments-publication/${id}`);}
+export const updateComment = (id, contenido) => commentsApi.patch(`update-comment/${id}/`, { contenido });
+export const deleteComment = (id) => commentsApi.delete(`delete-comment/${id}/`);

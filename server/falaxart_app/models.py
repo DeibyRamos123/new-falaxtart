@@ -97,6 +97,8 @@ class Comment(models.Model):
     publication = models.ForeignKey(Publication, on_delete=models.CASCADE)
     contenido = models.CharField(max_length=255)
     created_at = models.DateTimeField(auto_now_add=True)
+    edited_at = models.DateTimeField(null=True, blank=True)   # new
+    is_active = models.BooleanField(default=True)             # new
 
 class Follow(models.Model):
     follower = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='user_follow')

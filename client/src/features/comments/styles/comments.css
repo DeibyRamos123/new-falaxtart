@@ -259,6 +259,128 @@
     }
 }
 
+.user-comment {
+    position: relative;
+}
 
+.user-comment__text-comment {
+    flex: 1;
+}
+
+.user-comment__created {
+    font-size: 0.7rem;
+    color: #BDBDBD;
+}
+
+.user-comment__edited {
+    font-style: italic;
+    color: #8f8f8f;
+}
+
+/* ===== 3-dot button ===== */
+.user-comment__menu-btn {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: #8f8f8f;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.user-comment__menu-btn:hover,
+.user-comment__menu-btn[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+/* ===== Menu (opens upwards, lives in <body>) ===== */
+.comment-menu {
+    position: fixed;
+    z-index: 3000;
+    min-width: 140px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    background: #1f1f1f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    transform-origin: bottom right;
+    animation: comment-menu-pop 0.15s ease-out;
+}
+
+.comment-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 7px;
+    background: none;
+    color: #e6e6e6;
+    font-family: inherit;
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.comment-menu__item:hover {
+    background: rgba(93, 63, 211, 0.22);
+}
+
+.comment-menu__item--danger {
+    color: #ff7b7b;
+}
+
+.comment-menu__item--danger:hover {
+    background: rgba(214, 69, 69, 0.2);
+}
+
+@keyframes comment-menu-pop {
+    from { opacity: 0; transform: translateY(6px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== Edit mode ===== */
+.user-comment__edit-input {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+    padding: 6px 8px;
+    background: #454545;
+    color: #fff;
+    border: 1px solid #5D3FD3;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    outline: none;
+    box-shadow: 0 0 6px rgba(93, 63, 211, 0.35);
+}
+
+.user-comment--saving {
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+/* ===== Delete animation: slides right, fades, then collapses ===== */
+.user-comment--removing {
+    overflow: hidden;
+    pointer-events: none;
+    animation: comment-remove 0.45s ease forwards;
+}
+
+@keyframes comment-remove {
+    0%   { opacity: 1; transform: translateX(0);    max-height: 300px; }
+    60%  { opacity: 0; transform: translateX(40px); max-height: 300px; }
+    100% { opacity: 0; transform: translateX(40px); max-height: 0; padding-bottom: 0; border-bottom-width: 0; }
+}
 
 

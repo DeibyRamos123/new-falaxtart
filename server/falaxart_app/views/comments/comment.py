@@ -1,14 +1,14 @@
 from falaxart_app.views.imports import *
 from falaxart_app.serializer import CommentSerializer
 from falaxart_app.models import Comment, Publication, Notification
-from rest_framework.permissions import AllowAny
+from django.utils import timezone
 
 
 @api_view(['GET'])
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
 def comments(request):  # FIXED: was "requets"
-    comments = Comment.objects.all().order_by('-created_at')
+    comments = Comment.objects.filter(is_active=True).order_by('-created_at')
     serializer = CommentSerializer(comments, many=True)
     return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -17,7 +17,7 @@ def comments(request):  # FIXED: was "requets"
 @authentication_classes([OptionalSessionAuthentication])
 @permission_classes([AllowAny])
 def obtain_comment_publication(request, pub_id):
-    comments = Comment.objects.filter(publication_id=pub_id).order_by('-created_at')
+    comments = Comment.objects.filter(publication_id=pub_id, is_active=True).order_by('-created_at')
     serializer = CommentSerializer(comments, many=True)
     return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -26,7 +26,7 @@ def obtain_comment_publication(request, pub_id):
 @authentication_classes([])
 @permission_classes([AllowAny])
 def obtain_comment(request, id):
-    comment = get_object_or_404(Comment, id=id)
+    comment = get_object_or_404(Comment, id=id, is_active=True)
     serializer = CommentSerializer(instance=comment)
     return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -59,13 +59,43 @@ def create_comment(request):
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
 def delete_comment(request, id):
-    comment = get_object_or_404(Comment, id=id)
+    comment = get_object_or_404(Comment, id=id, is_active=True)
 
-    if comment.usuario != request.user:  # FIXED: was comment.user
+    if comment.usuario != request.user:
         return Response(
             {'message': 'No cuentas con los permisos para realizar esta acción'},
             status=status.HTTP_403_FORBIDDEN
         )
 
-    comment.delete()  # its notification is deleted too (on_delete=CASCADE)
+    comment.is_active = False
+    comment.save(update_fields=['is_active'])
+    # the notification pointing to this comment makes no sense anymore
+    Notification.objects.filter(comment=comment).delete()
     return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+@api_view(['PATCH'])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def update_comment(request, id):
+    comment = get_object_or_404(Comment, id=id, is_active=True)
+
+    if comment.usuario != request.user:
+        return Response(
+            {'message': 'No cuentas con los permisos para realizar esta acción'},
+            status=status.HTTP_403_FORBIDDEN
+        )
+
+    contenido = str(request.data.get('contenido', '')).strip()
+    if not contenido or len(contenido) > 255:
+        return Response(
+            {'contenido': ['The comment must have between 1 and 255 characters.']},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    if contenido != comment.contenido:
+        comment.contenido = contenido
+        comment.edited_at = timezone.now()
+        comment.save(update_fields=['contenido', 'edited_at'])
+
+    return Response(CommentSerializer(comment).data, status=status.HTTP_200_OK)

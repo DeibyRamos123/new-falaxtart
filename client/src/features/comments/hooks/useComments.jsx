@@ -1,52 +1,46 @@
-import React, { useEffect, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useCallback, useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { useAuth } from '../../auth/useAuth';
 import { createComment, getComments } from '../services/comments.api';
 
 export default function useComments(params) {
     const { register, handleSubmit, reset } = useForm();
     const { user } = useAuth();
-    const [comment, setComments] = useState([]);
+    const [comment, setComment] = useState([]);   // renamed so it matches PublicationComments
     const [loadingComment, setLoadingComment] = useState(true);
 
-    const loadComments = async () => {
+    const loadComments = useCallback(async () => {
         try {
             const response = await getComments(params.id);
-            setComments(response.data);
+            setComment(response.data);
         } catch (err) {
-            console.error('error al cargar el contenido')
+            console.error('error al cargar el contenido', err);
         } finally {
             setLoadingComment(false);
         }
-    }
+    }, [params.id]);
 
     const onSubmitComment = handleSubmit(async (data) => {
-        console.log('datos a enviar ' + data);
+        const contenido = (data.contenido || '').trim();
+        if (!contenido) return;   // don't send empty comments
+
         try {
             const formData = new FormData();
-            formData.append('usuario', user.id)
-            formData.append('publication', params.id),
-            formData.append('contenido',data.contenido)
+            formData.append('publication', params.id);
+            formData.append('contenido', contenido);
+            // "usuario" is not sent: the backend uses request.user
 
-            const res = await createComment(formData);
-
-            setComments(prev => [res.data, ...prev]);
-
+            await createComment(formData);
             reset();
-
-            await loadComments();
-
-            console.log('Respuesta de la API:', res);
-
+            await loadComments();   // the list comes back complete, with the nested user
         } catch (err) {
-            console.error(`Error al subir el comentario ${err}`)
+            console.error('Error al subir el comentario', err);
         }
-    })
+    });
 
     useEffect(() => {
         loadComments();
-        setLoadingComment(false);
-    }, [params.id])
-    
-    return {register, comment, loadingComment, onSubmitComment}
+    }, [loadComments]);
+
+    return { register, comment, setComment, loadingComment, onSubmitComment };
 }
