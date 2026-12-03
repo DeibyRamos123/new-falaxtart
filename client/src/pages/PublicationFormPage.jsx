@@ -6,11 +6,15 @@ import { uploadPublication } from '../features/publications/services/publication
 import { useAuth } from '../features/auth/useAuth';
 import Toast from '../components/ui/Toast';
 import useToast from '../hooks/useToast';
+import { banFromError } from '../utils/ban';
+import BanModal from '../components/ui/BanModal';
 
 export function PublicationFormPage() {
   const defaultImg = 'https://i.pinimg.com/736x/13/93/83/139383bbb0d7e611ce57391907c37f7b.jpg';
 
   const {toast, showToast} = useToast();
+
+  const [banModal, setBanModal] = useState(null);
 
   const [imgPreview, setImgPreview] = useState(defaultImg);
 
@@ -66,12 +70,14 @@ export function PublicationFormPage() {
 
       setTimeout(() => {
         navigate('/home');
-      }, "1000")
+      }, "100")
 
       
 
     } catch (error) {
       console.error('ha ocurrido un error en su solicitud', error);
+      const ban = banFromError(error);
+      if (ban) { setBanModal(ban); return; }
       showToast('Here has been an error', error);
     }
   })
@@ -79,6 +85,7 @@ export function PublicationFormPage() {
   return (
     <section className="publication-form-section">
       <Toast toast={toast} />
+      {banModal && <BanModal ban={banModal} onClose={() => setBanModal(null)} />}
       <form className="publication-form" encType='multipart/form-data' onSubmit={onSubmit}>
         <div className="publication-form__img-upload">
           <img src={imgPreview} alt="image-preview" className='publication-form__image-preview'/>

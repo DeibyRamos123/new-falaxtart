@@ -2,12 +2,15 @@ import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useAuth } from '../../auth/useAuth';
 import { createComment, getComments } from '../services/comments.api';
+import useToast from '../../../hooks/useToast';
+import { isCommentBan } from '../../../utils/ban';
 
 export default function useComments(params) {
     const { register, handleSubmit, reset } = useForm();
     const { user } = useAuth();
     const [comment, setComment] = useState([]);   // renamed so it matches PublicationComments
     const [loadingComment, setLoadingComment] = useState(true);
+    const { toast, showToast } = useToast();
 
     const loadComments = useCallback(async () => {
         try {
@@ -34,6 +37,11 @@ export default function useComments(params) {
             reset();
             await loadComments();   // the list comes back complete, with the nested user
         } catch (err) {
+            if (isCommentBan(err)) {
+                reset();
+                showToast('You are banned from the comments', 'error');
+                return;
+            }
             console.error('Error al subir el comentario', err);
         }
     });
@@ -42,5 +50,5 @@ export default function useComments(params) {
         loadComments();
     }, [loadComments]);
 
-    return { register, comment, setComment, loadingComment, onSubmitComment };
+    return { register, comment, setComment, loadingComment, onSubmitComment, toast };
 }

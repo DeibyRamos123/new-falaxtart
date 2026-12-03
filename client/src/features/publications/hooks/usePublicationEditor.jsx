@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { updatePublication } from '../services/publications.api';
 import useToast from '../../../hooks/useToast';
+import { banFromError } from '../../../utils/ban';
 
 export default function usePublicationEditor(publication, publicationId) {
     const { toast, showToast } = useToast();
@@ -91,6 +92,10 @@ export default function usePublicationEditor(publication, publicationId) {
             setIsEditing(false);
             showToast('Update successful');
         } catch (err) {
+            if (banFromError(err)) {
+                showToast("You're banned and can't edit publications", 'error');
+                return;
+            }
             setError('Could not update the publication');
             showToast('Could not update the publication', 'error');
         } finally {

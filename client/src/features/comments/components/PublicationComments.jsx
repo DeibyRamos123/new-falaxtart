@@ -9,6 +9,7 @@ import CommentsToggle from './CommentsToggle';
 import { getImageUrl } from '../../../utils/image';
 import { useRequireLogin } from '../../auth/hooks/useRequireLogin';
 import SafeImage from '../../../components/ui/SafeImage';
+import Toast from '../../../components/ui/Toast';
 
 const PAGE_SIZE = 6;
 
@@ -17,7 +18,7 @@ export default function PublicationComments({ user_avatar, publicationUser }) {
     const requireLogin = useRequireLogin();
     const params = useParams();
 
-    const { register, comment, setComment, onSubmitComment } = useComments(params);
+    const { register, comment, setComment, onSubmitComment, toast } = useComments(params);
     const { requestDelete, removeFromList, update } = useCommentActions(setComment);
 
     const [visibleComments, setVisibleComments] = useState(PAGE_SIZE);
@@ -37,6 +38,7 @@ export default function PublicationComments({ user_avatar, publicationUser }) {
     return (
         <section className="publication-info-section">
             {/* the publication's author, never the logged-in user */}
+            <Toast toast={toast} />
             <div className="publication-user">
                 <div className="publication-user-section__avatar" style={{ borderColor: publicationUser.color_theme }}>
                     <Link to={`/profile/${publicationUser.username}`}>

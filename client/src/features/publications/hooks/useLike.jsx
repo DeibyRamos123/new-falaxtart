@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { likePublication, unlikePublication } from '../services/publications.api';
 import { useRequireLogin } from '../../auth/hooks/useRequireLogin';
+import { banFromError } from '../../../utils/ban';
 
 export function useLike({ publicationId, initialLiked, initialCount }) {
     const requireLogin = useRequireLogin();
@@ -32,9 +33,10 @@ export function useLike({ publicationId, initialLiked, initialCount }) {
                 : await unlikePublication(publicationId);
             setLiked(data.liked);
             setCount(data.likes_count);
-        } catch {
+        } catch (error) {
             setLiked(!next);                                        // undo
             setCount((c) => Math.max(0, c + (next ? -1 : 1)));
+            if (banFromError(error)) onBlocked?.();
         } finally {
             busy.current = false;
         }

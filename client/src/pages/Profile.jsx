@@ -53,6 +53,14 @@ export function Profile() {
 
   const glowColor = hexToRgba(usuario.background_divs, 0.3);
 
+  if (isOwner && usuario.ban?.permanent) {
+    return (
+      <section className="banned-screen">
+        <h2>Your account has been banned permanently</h2>
+      </section>
+    );
+  }
+
 
 
   return (
@@ -105,7 +113,7 @@ export function Profile() {
               >
                 <PublicationCard
                   variant="profile"
-                  publicationId={publicacion.id} 
+                  publicationId={publicacion.id}
                   content={getImageUrl(publicacion.content)}
                   title={publicacion.title}
                   avatar={profileImg}
@@ -136,13 +144,13 @@ export function Profile() {
         )}
       </section>
       <ConfirmModal
-                open={pendingId !== null}
-                message="¿Está seguro que desea eliminar esta publicación?"
-                confirmText="Aceptar"
-                cancelText="Cancelar"
-                loading={deleting}
-                onConfirm={confirmDelete}
-                onCancel={cancelDelete}
+        open={pendingId !== null}
+        message="¿Está seguro que desea eliminar esta publicación?"
+        confirmText="Aceptar"
+        cancelText="Cancelar"
+        loading={deleting}
+        onConfirm={confirmDelete}
+        onCancel={cancelDelete}
       />
     </>
   );
