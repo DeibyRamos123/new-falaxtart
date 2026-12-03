@@ -19,7 +19,9 @@ def comments(request):  # FIXED: was "requets"
 @authentication_classes([OptionalSessionAuthentication])
 @permission_classes([AllowAny])
 def obtain_comment_publication(request, pub_id):
-    comments = Comment.objects.filter(publication_id=pub_id, is_active=True).order_by('-created_at')
+    hidden = hidden_user_ids(request.user)
+    comments = (Comment.objects.filter(publication_id=pub_id, is_active=True)
+                .exclude(usuario_id__in=hidden).order_by('-created_at'))
     serializer = CommentSerializer(comments, many=True)
     return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -42,7 +44,9 @@ def create_comment(request):
 
     if serializer.is_valid():
         comment = serializer.save(usuario=request.user)
-        publication = comment.publication
+        publication = serializer.validated_data['publication']
+        if publication.usuario_id in hidden_user_ids(request.user):
+            return Response({'message': 'Not available.'}, status=status.HTTP_404_NOT_FOUND)
 
         # notify the author, but not when they comment on their own publication
         if publication.usuario != request.user:

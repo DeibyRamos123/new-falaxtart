@@ -1,5 +1,5 @@
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import status
@@ -7,11 +7,12 @@ from rest_framework.decorators import api_view, authentication_classes, permissi
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from falaxart_app.views.imports import TokenAuthentication
-from falaxart_app.models import Usuario, Publication
+from falaxart_app.models import Usuario, Publication, Report
 from falaxart_app.moderation import (
     DURATIONS, RANK, IsStaffOrAdmin, IsAdminRole, ensure_higher_rank,
 )
 from falaxart_app.serializers.user_serializers import ModerationUserSerializer, ModerationPublicationSerializer
+from falaxart_app.serializers.user_serializers import ReportSerializer
 
 PAGE_SIZE = 15
 
@@ -41,7 +42,9 @@ def paginated(request, queryset, serializer_class):
 @permission_classes([IsStaffOrAdmin])
 def moderation_users(request):
     q = get_query(request)
-    qs = Usuario.objects.all().order_by('-date_joined')
+    qs = (Usuario.objects
+      .annotate(pending_reports=Count('reports_received', filter=Q(reports_received__status='pending')))
+      .order_by('-date_joined'))
     if q:
         qs = qs.filter(
             Q(username__icontains=q) | Q(first_name__icontains=q)
@@ -72,6 +75,10 @@ def ban_user(request, id):
         return Response({'message': 'Invalid duration.'}, status=status.HTTP_400_BAD_REQUEST)
 
     target.save(update_fields=['banned', 'banned_until', 'ban_label'])
+
+    if duration == 'none':
+        Report.objects.filter(reported=target, status='pending').update(status='reviewed')
+
     return Response(ModerationUserSerializer(target, context={'request': request}).data)
 
 
@@ -150,3 +157,20 @@ def moderation_delete_publication(request, id):
     publication.is_active = False
     publication.save(update_fields=['is_active'])
     return Response(status=status.HTTP_204_NO_CONTENT)
+
+@api_view(['GET'])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsStaffOrAdmin])
+def user_reports(request, id):
+    target = get_object_or_404(Usuario, id=id)
+    reports = target.reports_received.select_related('reporter')[:100]
+    return Response(ReportSerializer(reports, many=True, context={'request': request}).data)
+
+
+@api_view(['POST'])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsStaffOrAdmin])
+def review_reports(request, id):
+    target = get_object_or_404(Usuario, id=id)
+    target.reports_received.filter(status='pending').update(status='reviewed')
+    return Response({'reports_pending': 0})

@@ -50,3 +50,25 @@ class UserSession(models.Model):
 
     class Meta:
         ordering = ['-last_used']
+
+
+class Block(models.Model):
+    blocker = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='blocks_made')
+    blocked = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='blocks_received')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['blocker', 'blocked'], name='unique_block')]
+
+
+class Report(models.Model):
+    STATUS_CHOICES = [('pending', 'Pending'), ('reviewed', 'Reviewed')]
+
+    reporter = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='reports_made')
+    reported = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='reports_received')
+    reason = models.TextField(max_length=500)
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='pending')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']

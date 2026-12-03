@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useAuth } from '../features/auth/useAuth';
-
 import UsersTable from '../features/moderation/components/UsersTable';
 import PublicationsTable from '../features/moderation/components/PublicationsTable';
 import '../features/moderation/styles/controlPanel.css';

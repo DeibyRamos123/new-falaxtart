@@ -7,7 +7,6 @@ from rest_framework.permissions import AllowAny
 from falaxart_app.likes import with_likes
 from falaxart_app.moderation import ensure_can_publish, ensure_can_comment, ensure_not_banned
 
-
 @api_view(['POST'])
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
@@ -48,6 +47,10 @@ def upload_publication(request):
 @authentication_classes([OptionalSessionAuthentication])
 @permission_classes([AllowAny])
 def user_profile_publications(request, id):
+
+    if int(id) in hidden_user_ids(request.user):
+        return Response([], status=status.HTTP_200_OK)
+    
     qs = with_likes(Publication.objects.filter(usuario=id, is_active=True), request.user)
     serializador = PublicationSerializer(qs, many=True, context={'request': request})
     return Response(serializador.data, status=status.HTTP_200_OK)
@@ -79,8 +82,12 @@ def update_publication(request, id):
 @authentication_classes([OptionalSessionAuthentication])
 @permission_classes([AllowAny])
 def obtain_publication(request, id):
-    qs = with_likes(Publication.objects.filter(is_active=True), request.user)
-    publicacion = get_object_or_404(qs, id=id)
+    base = (
+        Publication.objects
+        .filter(is_active=True)
+        .exclude(usuario_id__in=hidden_user_ids(request.user))
+    )
+    publicacion = get_object_or_404(with_likes(base, request.user), id=id)
     serializer = PublicationSerializer(instance=publicacion, context={'request': request})
     return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -89,7 +96,9 @@ def obtain_publication(request, id):
 @authentication_classes([OptionalSessionAuthentication])
 @permission_classes([AllowAny])
 def publications(request):
-    qs = with_likes(Publication.objects.filter(is_active=True), request.user).order_by('-created_at')
+    hidden = hidden_user_ids(request.user)
+    base = Publication.objects.filter(is_active=True).exclude(usuario_id__in=hidden)
+    qs = with_likes(base, request.user).order_by('-created_at')
     serializer = PublicationSerializer(qs, many=True, context={'request': request})
     return Response(serializer.data, status=status.HTTP_200_OK)
 

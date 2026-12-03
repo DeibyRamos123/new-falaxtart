@@ -58,5 +58,16 @@ def update_profile(request): # definimos la función que nos permitira actualiza
 @permission_classes([AllowAny])
 def obtain_user_by_username(request, username):
     usuario = get_object_or_404(Usuario, username=username)
-    serializer_class = UsuarioSerializer if request.user == usuario else PublicUserSerializer
-    return Response(serializer_class(instance=usuario).data, status=status.HTTP_200_OK)
+    viewer = request.user
+
+    # whoever was blocked gets a plain 404, so they can't tell they were blocked
+    if viewer.is_authenticated and Block.objects.filter(blocker=usuario, blocked=viewer).exists():
+        raise Http404
+
+    serializer_class = UsuarioSerializer if viewer == usuario else PublicUserSerializer
+    data = dict(serializer_class(instance=usuario, context={'request': request}).data)
+    data['blocked_by_me'] = (
+        viewer.is_authenticated
+        and Block.objects.filter(blocker=viewer, blocked=usuario).exists()
+    )
+    return Response(data, status=status.HTTP_200_OK)

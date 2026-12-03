@@ -38,14 +38,20 @@ class UserMiniSerializer(DefaultImagesToNoneMixin, serializers.ModelSerializer):
 
 class ModerationUserSerializer(DefaultImagesToNoneMixin, serializers.ModelSerializer):
     ban = serializers.SerializerMethodField()
+    reports_pending = serializers.SerializerMethodField()
 
     class Meta:
         model = Usuario
         fields = ['id', 'username', 'first_name', 'last_name', 'email',
-                  'avatar', 'role', 'premium', 'date_joined', 'ban']
+                  'avatar', 'role', 'premium', 'date_joined', 'ban', 'reports_pending']
 
     def get_ban(self, obj):
         return ban_summary(obj)
+
+    def get_reports_pending(self, obj):
+        if hasattr(obj, 'pending_reports'):          # annotated in the list view: no extra queries
+            return obj.pending_reports
+        return obj.reports_received.filter(status='pending').count()
 
 
 class ModerationPublicationSerializer(serializers.ModelSerializer):
@@ -54,3 +60,11 @@ class ModerationPublicationSerializer(serializers.ModelSerializer):
     class Meta:
         model = Publication
         fields = ['id', 'title', 'content', 'created_at', 'usuario']
+
+
+class ReportSerializer(serializers.ModelSerializer):
+    reporter = UserMiniSerializer(read_only=True)
+
+    class Meta:
+        model = Report
+        fields = ['id', 'reporter', 'reason', 'status', 'created_at']
