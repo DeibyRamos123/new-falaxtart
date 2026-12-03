@@ -9,14 +9,14 @@ import { useIsDifferentUser } from '../features/profile/hooks/useIsDifferentUser
 import { getImageUrl } from '../utils/image';
 import Toast from '../components/ui/Toast';
 import { useManagePublications } from '../features/profile/hooks/useManagePublications';
-import ConfirmModal from '../components/ui/confirmModal';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { useAuth } from '../features/auth/useAuth';
+import ConfirmModal from '../components/ui/ConfirmModal';
 
 export function Profile() {
   const { username } = useParams();
-  const { usuario, publicaciones, loading, error } = useProfileData(username);
+  const { usuario, publicaciones, loading, error, reload } = useProfileData(username);
   const isDifferentUser = useIsDifferentUser(usuario?.id);
 
   const { user } = useAuth();
@@ -37,7 +37,12 @@ export function Profile() {
   }
 
   if (error) {
-    return <p>Ocurrió un error al cargar el perfil.</p>;
+    const notFound = error.response?.status === 404;
+    return (
+      <p style={{ color: '#fff', padding: 24, textAlign: 'center' }}>
+        {notFound ? 'This profile is not available.' : 'Ocurrió un error al cargar el perfil.'}
+      </p>
+    );
   }
 
 
@@ -84,6 +89,8 @@ export function Profile() {
           params={usuario.id}
           managing={isOwner && managing}
           onToggleManaging={toggleManaging}
+          blockedByMe={usuario.blocked_by_me}
+          onBlockChange={reload}
         />
       </section>
 

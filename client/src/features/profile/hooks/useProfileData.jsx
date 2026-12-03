@@ -7,6 +7,7 @@ export function useProfileData(username) {
     const [publicaciones, setPublicaciones] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [reloadKey, setReloadKey] = useState(0);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -29,7 +30,7 @@ export function useProfileData(username) {
         };
 
         fetchData();
-    }, [username]);
+    }, [username, reloadKey]);
 
-    return { usuario, publicaciones, loading, error };
+    return { usuario, publicaciones, loading, error, reload: () => setReloadKey((k) => k + 1) };
 }

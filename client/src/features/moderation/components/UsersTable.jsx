@@ -10,9 +10,11 @@ import SafeImage from '../../../components/ui/SafeImage';
 import Toast from '../../../components/ui/Toast';
 import useToast from '../../../hooks/useToast';
 import { getImageUrl } from '../../../utils/image';
+import ReportsModal from './ReportsModal';
 
 export default function UsersTable({ q, me }) {
     const [page, setPage] = useState(1);
+    const [reportsFor, setReportsFor] = useState(null);
     useEffect(() => setPage(1), [q]);
 
     const { results, pages, count, loading, error, updateItem } = useModerationList(getModerationUsers, q, page);
@@ -52,6 +54,15 @@ export default function UsersTable({ q, me }) {
                                 <td>
                                     <button type="button" className="cp-btn" onClick={() => setSelected(u)}>Manage</button>
                                 </td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        className={`cp-btn ${u.reports_pending > 0 ? 'cp-btn--danger' : ''}`}
+                                        onClick={() => setReportsFor(u)}
+                                    >
+                                        {u.reports_pending} pending
+                                    </button>
+                                </td>
                             </tr>
                         ))}
                     </tbody>
@@ -68,6 +79,14 @@ export default function UsersTable({ q, me }) {
                     showToast={showToast}
                     onClose={() => setSelected(null)}
                     onUpdated={(updated) => { updateItem(updated); setSelected(updated); }}
+                />
+            )}
+            {reportsFor && (
+                <ReportsModal
+                    target={reportsFor}
+                    showToast={showToast}
+                    onClose={() => setReportsFor(null)}
+                    onReviewed={(id) => updateItem({ ...results.find((u) => u.id === id), reports_pending: 0 })}
                 />
             )}
         </>

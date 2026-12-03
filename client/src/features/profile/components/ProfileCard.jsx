@@ -12,8 +12,9 @@ import FollowListModal from '../../follows/components/FollowListModal';
 import { useRequireLogin } from '../../auth/hooks/useRequireLogin';
 import SafeImage from '../../../components/ui/SafeImage';
 import { DEFAULT_COVER, DEFAULT_AVATAR } from '../../../utils/defaults';
+import ProfileMoreMenu from '../../safety/components/ProfileMoreMenu';
 
-export function ProfileCard({ username, img, coverImg, biography, name, currentUser, premium, colorTheme, bgTheme, bgDivsTheme, glowColor, userID, params, managing, onToggleManaging, role }) {
+export function ProfileCard({ username, img, coverImg, biography, name, currentUser, premium, colorTheme, bgTheme, bgDivsTheme, glowColor, userID, params, managing, onToggleManaging, role, blockedByMe, onBlockChange }) {
 
 
     const [modalState, setModalState] = useState(false);
@@ -82,6 +83,15 @@ export function ProfileCard({ username, img, coverImg, biography, name, currentU
                     managing={managing}
                     onToggleManage={onToggleManaging}
                 />
+
+                {currentUser && (
+                    <ProfileMoreMenu
+                        userId={userID}
+                        username={username}
+                        blockedByMe={blockedByMe}
+                        onBlockChange={onBlockChange}
+                    />
+                )}
             </div>
             {!currentUser && (
                 <EditProfileModal

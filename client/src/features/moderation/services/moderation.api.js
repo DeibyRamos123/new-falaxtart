@@ -12,3 +12,5 @@ export const commentBanUser = (id, duration) => moderationApi.post(`users/${id}/
 export const updateUserAdmin = (id, data) => moderationApi.patch(`users/${id}/`, data);
 export const getModerationPublications = (params, signal) => moderationApi.get('publications/', { params, signal });
 export const deleteModerationPublication = (id) => moderationApi.delete(`publications/${id}/`);
+export const getUserReports = (id) => moderationApi.get(`users/${id}/reports/`);
+export const reviewUserReports = (id) => moderationApi.post(`users/${id}/reports/review/`);
