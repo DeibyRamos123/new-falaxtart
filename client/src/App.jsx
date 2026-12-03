@@ -18,6 +18,7 @@ import AccountSettings from "./features/settings/components/AccountSettings"
 import SecuritySettings from "./features/settings/components/SecuritySettings"
 import PrivacySettings from "./features/settings/components/PrivacySettings"
 import SettingsLayout from "./features/settings/components/SettingsLayout"
+import { SearchPage } from "./pages/SearchPage"
 
 function App() {
 
@@ -46,6 +47,7 @@ function App() {
             path="/control-panel"
             element={<ProtectedRoute roles={['staff', 'admin']}><ControlPanel /></ProtectedRoute>}
           />
+          <Route path="/search" element={<SearchPage />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

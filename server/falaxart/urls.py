@@ -12,7 +12,7 @@ urlpatterns = [
     path('falaxart/api/follows/v1/', include('falaxart_app.views.follows.urls')),
     path('falaxart/api/notifications/v1/', include('falaxart_app.views.notifications.urls')),
     path('falaxart/api/account/v1/', include('falaxart_app.views.account.urls')),
-    path('falaxart/api/search/v1/', include('falaxart_app.urls.search')),
+    path('falaxart/api/search/v1/', include('falaxart_app.views.search.urls')),
 ]
 
 if settings.DEBUG:
