@@ -3,6 +3,7 @@ import { useFollowLists } from '../features/follows/hooks/useFollowList';
 import { getImageUrl } from '../utils/image';
 import cargando from '../assets/images/loading.gif';
 import '../features/follows/styles/followList.css';
+import SafeImage from '../components/ui/SafeImage';
 
 export function FollowList() {
     const { username, tab } = useParams();
@@ -54,7 +55,7 @@ export function FollowList() {
                     {list.map((u) => (
                         <li key={u.id}>
                             <Link to={`/profile/${u.username}`} className="follow-list__item">
-                                <img src={getImageUrl(u.avatar)} alt={u.username} className="follow-list__avatar" />
+                                <SafeImage src={getImageUrl(u.avatar)} alt={u.username} className="follow-list__avatar" />
                                 <div>
                                     <p className="follow-list__name">{u.first_name || u.username}</p>
                                     <p className="follow-list__username">@{u.username}</p>

@@ -5,6 +5,7 @@ import { faUser, faGear, faUserShield, faRightFromBracket } from '@fortawesome/f
 import '../../styles/ProfileMenu.css';
 import { useAuth } from '../../features/auth/useAuth';
 import { logoutRequest } from '../../features/settings/services/account.api';
+import SafeImage from './SafeImage';
 
 const DEFAULT_IMG = 'https://i.pinimg.com/736x/7c/ee/6f/7cee6fa507169843e3430a90dd5377d4.jpg';
 const STAFF_ROLES = ['staff', 'admin'];
@@ -48,7 +49,7 @@ export function ProfileMenu({ avatar, username, linkState, setLinkState, id }) {
 
     return (
         <div className="profile-menu" ref={rootRef}>
-            <img
+            <SafeImage
                 src={avatar || DEFAULT_IMG}
                 alt={username || 'No hay username'}
                 className="profile-menu__avatar"
@@ -56,7 +57,7 @@ export function ProfileMenu({ avatar, username, linkState, setLinkState, id }) {
 
             <nav className={`profile-menu__links ${linkState ? 'profile-menu__links--active' : ''}`}>
                 <div className="profile-menu__header">
-                    <img src={avatar || DEFAULT_IMG} alt="" className="profile-menu__header-avatar" />
+                    <SafeImage src={avatar || DEFAULT_IMG} alt="" className="profile-menu__header-avatar" />
                     <div className="profile-menu__header-text">
                         <p className="profile-menu__header-name">{user?.first_name || username}</p>
                         <p className="profile-menu__header-username">@{username}</p>

@@ -3,6 +3,8 @@ import { useUpdateProfile } from '../hooks/useUpdateProfile';
 import { PremiumCard } from '../../premium/components/PremiumCard';
 import { useState } from 'react';
 import ImageCropper from '../../../components/ui/ImageCropper';
+import SafeImage from '../../../components/ui/SafeImage';
+import { DEFAULT_COVER } from '../../../utils/defaults';
 
 export function EditProfileModal({ username, biography, img, coverImg, name, modalState, setModalState, colorTheme, gradientTheme, bgDivsTheme }) {
 
@@ -38,7 +40,7 @@ export function EditProfileModal({ username, biography, img, coverImg, name, mod
         >
             <form className='modal-form' onSubmit={onSubmit} encType='multipart/form-data'>
                 <div className="modal-form__cover-img-container">
-                    <img src={previewCover} alt="cover" className='modal-form__cover-img' />
+                    <SafeImage fallback={DEFAULT_COVER} src={previewCover} alt="cover" className='modal-form__cover-img' />
                     <input type="file"
                         {...register('cover')}
                         onChange={handleSelect('cover')}
@@ -49,7 +51,7 @@ export function EditProfileModal({ username, biography, img, coverImg, name, mod
 
 
                 <div className="modal-form__profile-img-cointainer">
-                    <img src={previewProfile} alt="profile image" className="modal-form__profile-img" />
+                    <SafeImage src={previewProfile} alt="profile image" className="modal-form__profile-img" />
                     <input type="file"
                         {...register('avatar')}
                         onChange={handleSelect('avatar')}
