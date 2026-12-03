@@ -5,13 +5,14 @@ from falaxart_app.models.follow_models import Follow
 from falaxart_app.models.notification_models import Notification
 from rest_framework.permissions import AllowAny
 from falaxart_app.likes import with_likes
-from falaxart_app.models.like_models import Like
+from falaxart_app.moderation import ensure_can_publish, ensure_can_comment, ensure_not_banned
 
 
 @api_view(['POST'])
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
 def upload_publication(request):
+    ensure_can_publish(request.user)
     serializador = PublicationSerializer(data=request.data)
 
     if serializador.is_valid():
@@ -56,6 +57,7 @@ def user_profile_publications(request, id):
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
 def update_publication(request, id):
+    ensure_can_publish(request.user)
     publicacion = get_object_or_404(Publication, id=id, is_active=True)  # CHANGED
 
     if publicacion.usuario != request.user:

@@ -14,6 +14,7 @@ urlpatterns = [
     path('falaxart/api/account/v1/', include('falaxart_app.views.account.urls')),
     path('falaxart/api/search/v1/', include('falaxart_app.views.search.urls')),
     path('falaxart/api/publications/v1/', include('falaxart_app.views.likes.urls')),
+    path('falaxart/api/moderation/v1/', include('falaxart_app.views.moderation.urls')),
 ]
 
 if settings.DEBUG:

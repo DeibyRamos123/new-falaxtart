@@ -3,6 +3,7 @@ from falaxart_app.serializers.comment_serializer import CommentSerializer
 from falaxart_app.models.comment_models import Comment
 from falaxart_app.models.notification_models import Notification
 from django.utils import timezone
+from falaxart_app.moderation import ensure_can_comment
 
 
 @api_view(['GET'])
@@ -36,6 +37,7 @@ def obtain_comment(request, id):
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
 def create_comment(request):
+    ensure_can_comment(request.user)
     serializer = CommentSerializer(data=request.data)
 
     if serializer.is_valid():
@@ -79,6 +81,7 @@ def delete_comment(request, id):
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
 def update_comment(request, id):
+    ensure_can_comment(request.user)
     comment = get_object_or_404(Comment, id=id, is_active=True)
 
     if comment.usuario != request.user:

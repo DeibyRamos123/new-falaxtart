@@ -30,6 +30,10 @@ class Usuario(AbstractUser):
     banned = models.BooleanField(default=False)
     hide_followers = models.BooleanField(default=False)
     hide_following = models.BooleanField(default=False)
+    banned_until = models.DateTimeField(null=True, blank=True)
+    ban_label = models.CharField(max_length=20, blank=True)
+    comment_banned_until = models.DateTimeField(null=True, blank=True)
+    comment_ban_label = models.CharField(max_length=20, blank=True)
 
     def __str__(self):
         return self.username
