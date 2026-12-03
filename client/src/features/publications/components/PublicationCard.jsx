@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { getPlatformColor, getPlatformIcon } from "../../../utils/platform";
 import SafeImage from "../../../components/ui/SafeImage";
+import LikeButton from "./LikeButton";
 
 export function PublicationCard({
   variant = "feed",
@@ -20,6 +21,9 @@ export function PublicationCard({
   tag,
   platform,
   colorTheme,
+
+  liked,
+  likesCount
 }) {
   const navigate = useNavigate();
 
@@ -88,6 +92,8 @@ export function PublicationCard({
             <p className="publication-card__title">
               {title}
             </p>
+
+            <LikeButton publicationId={publicationId} liked={liked} likesCount={likesCount} />
 
           </div>
         </div>

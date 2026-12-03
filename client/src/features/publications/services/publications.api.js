@@ -41,3 +41,5 @@ export const updatePublication = (id, datos) => {
 export const deletePublication = (id) => {
     return publicationsApi.delete(`delete-publication/${id}/`);
 }
+export const likePublication = (id) => publicationsApi.post(`like-publication/${id}/`);
+export const unlikePublication = (id) => publicationsApi.delete(`like-publication/${id}/`);

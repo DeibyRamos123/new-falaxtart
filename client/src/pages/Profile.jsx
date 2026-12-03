@@ -105,6 +105,7 @@ export function Profile() {
               >
                 <PublicationCard
                   variant="profile"
+                  publicationId={publicacion.id} 
                   content={getImageUrl(publicacion.content)}
                   title={publicacion.title}
                   avatar={profileImg}
@@ -112,6 +113,8 @@ export function Profile() {
                   platform={publicacion.platform_publication}
                   tag={publicacion.tag2}
                   colorTheme={publicacion.usuario.color_theme}
+                  liked={publicacion.liked_by_me}
+                  likesCount={publicacion.likes_count}
                 />
               </Link>
 

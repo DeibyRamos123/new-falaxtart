@@ -65,6 +65,8 @@ export function SearchPage() {
                                 platform={publication.platform_publication}
                                 tag={publication.tag2}
                                 colorTheme={publication.usuario.color_theme}
+                                liked={publication.liked_by_me}
+                                likesCount={publication.likes_count}
                             />
                         ))}
                     </div>

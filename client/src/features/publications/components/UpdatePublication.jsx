@@ -13,6 +13,7 @@ import { PublicationUserInformation } from './PublicationUserInformation';
 import Toast from '../../../components/ui/Toast';
 import { getImageUrl } from '../../../utils/image';
 import { useAuth } from '../../auth/useAuth';
+import LikeButton from './LikeButton';
 
 export function UpdatePublication() {
 
@@ -37,7 +38,7 @@ export function UpdatePublication() {
         handleSave,
     } = usePublicationEditor(publication, params.id);
 
-    
+
 
     if (loadingPublication || isDifferentUser === null || !currentPublication) {
         return (
@@ -84,6 +85,12 @@ export function UpdatePublication() {
                             <h2 className="publication-title">{currentPublication.title}</h2>
                         )}
 
+                        <LikeButton
+                            publicationId={currentPublication.id}
+                            liked={currentPublication.liked_by_me}
+                            likesCount={currentPublication.likes_count}
+                        />
+
                         <PublicationButtons
                             isDifferentUser={isDifferentUser}
                             isEditing={isEditing}
@@ -106,6 +113,8 @@ export function UpdatePublication() {
                     ) : (
                         <p className="publication-description">{currentPublication.description}</p>
                     )}
+
+
 
                     {error && <p className="publication-error">{error}</p>}
                 </div>
