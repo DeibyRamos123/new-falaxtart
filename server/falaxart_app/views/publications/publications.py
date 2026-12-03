@@ -4,6 +4,8 @@ from falaxart_app.models.publication_models import Publication
 from falaxart_app.models.follow_models import Follow
 from falaxart_app.models.notification_models import Notification
 from rest_framework.permissions import AllowAny
+from falaxart_app.likes import with_likes
+from falaxart_app.models.like_models import Like
 
 
 @api_view(['POST'])
@@ -45,8 +47,8 @@ def upload_publication(request):
 @authentication_classes([OptionalSessionAuthentication])
 @permission_classes([AllowAny])
 def user_profile_publications(request, id):
-    publication = Publication.objects.filter(usuario=id, is_active=True)
-    serializador = PublicationSerializer(publication, many=True)
+    qs = with_likes(Publication.objects.filter(usuario=id, is_active=True), request.user)
+    serializador = PublicationSerializer(qs, many=True, context={'request': request})
     return Response(serializador.data, status=status.HTTP_200_OK)
 
 
@@ -62,7 +64,7 @@ def update_publication(request, id):
             status=status.HTTP_403_FORBIDDEN
         )
 
-    serializador = PublicationSerializer(instance=publicacion, data=request.data, partial=True)
+    serializador = PublicationSerializer(instance=publicacion, data=request.data, partial=True, context={'request': request})
 
     if serializador.is_valid():
         serializador.save()
@@ -75,8 +77,9 @@ def update_publication(request, id):
 @authentication_classes([OptionalSessionAuthentication])
 @permission_classes([AllowAny])
 def obtain_publication(request, id):
-    publicacion = get_object_or_404(Publication, id=id, is_active=True)
-    serializer = PublicationSerializer(instance=publicacion)
+    qs = with_likes(Publication.objects.filter(is_active=True), request.user)
+    publicacion = get_object_or_404(qs, id=id)
+    serializer = PublicationSerializer(instance=publicacion, context={'request': request})
     return Response(serializer.data, status=status.HTTP_200_OK)
 
 
@@ -84,8 +87,8 @@ def obtain_publication(request, id):
 @authentication_classes([OptionalSessionAuthentication])
 @permission_classes([AllowAny])
 def publications(request):
-    publications = Publication.objects.filter(is_active=True).order_by('-created_at')
-    serializer = PublicationSerializer(publications, many=True)
+    qs = with_likes(Publication.objects.filter(is_active=True), request.user).order_by('-created_at')
+    serializer = PublicationSerializer(qs, many=True, context={'request': request})
     return Response(serializer.data, status=status.HTTP_200_OK)
 
 

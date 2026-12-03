@@ -6,6 +6,7 @@ from falaxart_app.models.publication_models import Publication
 from falaxart_app.serializers.user_serializers import UserMiniSerializer, PublicUserSerializer
 from falaxart_app.serializers.publication_serializer import PublicationSerializer
 from falaxart_app.serializers.search_serializer import SearchPublicationSerializer
+from falaxart_app.likes import with_likes
 
 MIN_LENGTH = 2
 MAX_LENGTH = 50
@@ -67,5 +68,7 @@ def search_results(request):
     ctx = {'request': request}
     return Response({
         'users': PublicUserSerializer(users_queryset(q)[:60], many=True, context=ctx).data,
-        'publications': PublicationSerializer(publications_queryset(q)[:60], many=True, context=ctx).data,
+        'publications': PublicationSerializer(
+            with_likes(publications_queryset(q), request.user)[:60], many=True, context=ctx
+        ).data,
     })

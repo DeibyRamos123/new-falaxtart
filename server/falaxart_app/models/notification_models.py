@@ -7,7 +7,8 @@ class Notification(models.Model):
         ('follow', 'Follow'),
         ('new_publication', 'New publication'),            # someone you follow published
         ('publication_uploaded', 'Publication uploaded'),  # your own publication was uploaded
-        ('comment', 'Comment')
+        ('comment', 'Comment'),
+        ('like', 'Like'),
     ]
 
     recipient = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='notifications')
