@@ -69,8 +69,11 @@ def report_user(request, id):
             status=status.HTTP_400_BAD_REQUEST
         )
 
-    if Report.objects.filter(reporter=request.user, reported=target, status='pending').exists():
-        return Response({'message': 'You already reported this user.'}, status=status.HTTP_409_CONFLICT)
+    if Report.objects.filter(reporter=request.user, reported=target).exists():
+        return Response(
+            {'message': 'You already reported this user.'},
+            status=status.HTTP_409_CONFLICT
+        )
 
     Report.objects.create(reporter=request.user, reported=target, reason=reason)
     maybe_auto_ban(target)

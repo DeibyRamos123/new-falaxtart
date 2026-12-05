@@ -72,3 +72,6 @@ class Report(models.Model):
 
     class Meta:
         ordering = ['-created_at']
+        constraints = [
+            models.UniqueConstraint(fields=['reporter', 'reported'], name='unique_report')
+        ]
